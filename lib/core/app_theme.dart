@@ -3,51 +3,75 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   /// ===================================================
-  /// PORTAL COLORS (MATCHED TO MIRZA PORTAL UI)
+  /// DEMAND AI COLOR PALETTE (WEB + MOBILE UNIFIED)
   /// ===================================================
 
-  /// Main background
-  static const Color darkBg = Color(0xFFF1F4EF);
+  // Brand & Primary
+  static const Color deepNavy = Color(0xFF0B1B32);
+  static const Color navyEnd = Color(0xFF133A7C);
+  static const Color primaryBlue = Color(0xFF1D63ED);
+  static const Color primaryBlueDark = Color(0xFF154EC1);
+  static const Color electricBlue = Color(0xFF2563EB);
 
-  /// Card / surface color
-  static const Color darkSurface = Color(0xFFFCFDFB);
+  // Backgrounds & Surfaces
+  static const Color scaffoldBg = Color(0xFFF5F7FA);
+  static const Color cardSurface = Color(0xFFFFFFFF);
+  static const Color subtleSurface = Color(0xFFF1F5F9);
+  static const Color borderColor = Color(0xFFE2E8F0);
 
-  /// Borders / dividers
-  static const Color darkAccent = Color(0xFFD9E1D6);
+  // Typography
+  static const Color textPrimary = Color(0xFF0F172A);
+  static const Color textSecondary = Color(0xFF475569);
+  static const Color textMuted = Color(0xFF94A3B8);
 
-  /// Primary Olive Green
-  static const Color neonPurple = Color(0xFF5F7D4D);
+  // Semantic & AI Accents
+  static const Color aiPurple = Color(0xFF7C3AED);
+  static const Color successGreen = Color(0xFF16A34A);
+  static const Color warningOrange = Color(0xFFF59E0B);
+  static const Color errorRed = Color(0xFFDC2626);
 
-  /// Soft Red / Notification
-  static const Color neonPink = Color(0xFFE85B5B);
+  // Soft Tints (KPI cards, badges, highlights)
+  static const Color softBlueBg = Color(0xFFEFF6FF);
+  static const Color softPurpleBg = Color(0xFFF5F3FF);
+  static const Color softGreenBg = Color(0xFFECFDF5);
+  static const Color softOrangeBg = Color(0xFFFFF7ED);
+  static const Color softRedBg = Color(0xFFFEF2F2);
 
-  /// Warm Light Olive
-  static const Color neonOrange = Color(0xFF8EA27B);
-
-  /// Light Gray
-  static const Color neonBlue = Color(0xFF5C6672);
-
-  /// Main Active Green
-  static const Color neonGreen = Color(0xFF6C8756);
+  /// ===================================================
+  /// LEGACY ALIASES (KEEPING EXISTING SCREENS COMPATIBLE)
+  /// ===================================================
+  static const Color darkBg = scaffoldBg;
+  static const Color darkSurface = cardSurface;
+  static const Color darkAccent = borderColor;
+  static const Color neonPurple = aiPurple;
+  static const Color neonPink = errorRed;
+  static const Color neonOrange = warningOrange;
+  static const Color neonBlue = primaryBlueDark;
+  static const Color neonGreen = primaryBlue;
 
   /// ===================================================
   /// GRADIENTS
   /// ===================================================
+  static const LinearGradient splashGradient = LinearGradient(
+    colors: [Color(0xFF0B4CE6), Color(0xFF1D63ED), Color(0xFF5B3CE8)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
 
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF6C8756), Color(0xFF5F7D4D)],
+    colors: [primaryBlue, primaryBlueDark],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient purpleBlueGradient = LinearGradient(
-    colors: [Color(0xFF6C8756), Color(0xFF8EA27B)],
+    colors: [primaryBlue, aiPurple],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient orangePinkGradient = LinearGradient(
-    colors: [Color(0xFF8EA27B), Color(0xFFA8B89A)],
+    colors: [warningOrange, errorRed],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -55,43 +79,37 @@ class AppTheme {
   /// ===================================================
   /// TEXT THEME
   /// ===================================================
-
   static TextTheme _buildTextTheme(TextTheme base) {
     return base.copyWith(
       displayLarge: GoogleFonts.inter(
-        color: const Color(0xFF30432A),
-        fontSize: 34,
+        color: textPrimary,
+        fontSize: 32,
         fontWeight: FontWeight.w700,
-        letterSpacing: -1,
+        letterSpacing: -0.8,
       ),
-
       headlineMedium: GoogleFonts.inter(
-        color: const Color(0xFF30432A),
-        fontSize: 26,
+        color: textPrimary,
+        fontSize: 24,
         fontWeight: FontWeight.w700,
       ),
-
       titleLarge: GoogleFonts.inter(
-        color: const Color(0xFF223025),
+        color: textPrimary,
         fontSize: 18,
         fontWeight: FontWeight.w600,
       ),
-
       bodyLarge: GoogleFonts.inter(
-        color: const Color(0xFF36413A),
+        color: textPrimary,
         fontSize: 14,
         fontWeight: FontWeight.w400,
         height: 1.5,
       ),
-
       bodyMedium: GoogleFonts.inter(
-        color: const Color(0xFF55605B),
+        color: textSecondary,
         fontSize: 13,
         fontWeight: FontWeight.w400,
       ),
-
       labelLarge: GoogleFonts.inter(
-        color: const Color(0xFF223025),
+        color: textPrimary,
         fontSize: 14,
         fontWeight: FontWeight.w600,
       ),
@@ -99,169 +117,106 @@ class AppTheme {
   }
 
   /// ===================================================
-  /// LIGHT DASHBOARD THEME
+  /// DEMAND AI LIGHT THEME
   /// ===================================================
-
-  static ThemeData get darkTheme {
+  static ThemeData get lightTheme {
     final base = ThemeData.light(useMaterial3: true);
 
     return base.copyWith(
-      /// SCAFFOLD
-      scaffoldBackgroundColor: darkBg,
-
-      /// CARD
-      cardColor: darkSurface,
-
-      /// COLOR SCHEME
-      colorScheme: ColorScheme.light(
-        primary: neonGreen,
-        secondary: neonPurple,
-        surface: darkSurface,
-        background: darkBg,
-        error: neonPink,
-
+      scaffoldBackgroundColor: scaffoldBg,
+      cardColor: cardSurface,
+      colorScheme: const ColorScheme.light(
+        primary: primaryBlue,
+        secondary: aiPurple,
+        surface: cardSurface,
+        error: errorRed,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
-
-        onSurface: const Color(0xFF223025),
+        onSurface: textPrimary,
       ),
-
-      /// DIVIDER
-      dividerColor: darkAccent,
-
-      /// TEXT THEME
+      dividerColor: borderColor,
       textTheme: _buildTextTheme(base.textTheme),
-
-      /// ===================================================
-      /// APPBAR
-      /// ===================================================
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
-
-        iconTheme: IconThemeData(color: Color(0xFF223025)),
-
+        scrolledUnderElevation: 0,
+        iconTheme: IconThemeData(color: textPrimary),
         titleTextStyle: TextStyle(
-          color: Color(0xFF223025),
+          color: textPrimary,
           fontSize: 18,
           fontWeight: FontWeight.w700,
         ),
       ),
-
-      /// ===================================================
-      /// CARD THEME
-      /// ===================================================
       cardTheme: CardThemeData(
-        color: const Color(0xFFFCFDFB),
-
+        color: cardSurface,
         elevation: 0,
-
-        shadowColor: const Color(0x1F30432A),
-
+        shadowColor: const Color(0x0F0F172A),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-
-          side: const BorderSide(color: Color(0xFFC8D3C5), width: 1),
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: borderColor, width: 1),
         ),
       ),
-
-      /// ===================================================
-      /// DIALOG
-      /// ===================================================
       dialogTheme: DialogThemeData(
-        backgroundColor: const Color(0xFFFCFDFB),
-
+        backgroundColor: cardSurface,
         elevation: 0,
-
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-
-          side: const BorderSide(color: darkAccent),
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: borderColor),
         ),
       ),
-
-      /// ===================================================
-      /// INPUT THEME
-      /// ===================================================
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-
-        fillColor: Colors.white,
-        // fillColor: const Color(0xFFFCFDFB),
-
+        fillColor: cardSurface,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 16,
+          horizontal: 16,
+          vertical: 15,
         ),
-
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-
-          borderSide: const BorderSide(color: darkAccent),
+          borderSide: const BorderSide(color: borderColor),
         ),
-
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-
-          borderSide: const BorderSide(color: darkAccent),
+          borderSide: const BorderSide(color: borderColor),
         ),
-
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-
-          borderSide: const BorderSide(color: neonGreen, width: 1.5),
+          borderSide: const BorderSide(color: primaryBlue, width: 1.5),
         ),
-
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-
-          borderSide: const BorderSide(color: neonPink),
+          borderSide: const BorderSide(color: errorRed),
         ),
-
         hintStyle: GoogleFonts.inter(
-          color: const Color(0xFF809084),
+          color: textMuted,
           fontSize: 14,
         ),
-
         labelStyle: GoogleFonts.inter(
-          color: const Color(0xFF55605B),
+          color: textSecondary,
           fontSize: 14,
         ),
       ),
-
-      /// ===================================================
-      /// BUTTONS
-      /// ===================================================
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           elevation: 0,
-
-          backgroundColor: neonGreen,
-
+          backgroundColor: primaryBlue,
           foregroundColor: Colors.white,
-
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
         ),
       ),
-
-      /// ===================================================
-      /// BOTTOM NAVIGATION
-      /// ===================================================
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: Colors.white,
-
-        selectedItemColor: neonGreen,
-
-        unselectedItemColor: Color(0xFF73807A),
-
+        selectedItemColor: primaryBlue,
+        unselectedItemColor: textMuted,
         type: BottomNavigationBarType.fixed,
-
         elevation: 8,
       ),
     );
   }
+
+  /// Alias so existing callers of AppTheme.darkTheme get the new light theme.
+  static ThemeData get darkTheme => lightTheme;
 }

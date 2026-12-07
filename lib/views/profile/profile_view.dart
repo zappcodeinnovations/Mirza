@@ -249,14 +249,14 @@ class _ProfileViewState extends State<ProfileView> {
                       onTap: () =>
                           _showChangePasswordSheet(context, controller),
                     ),
-                    // const SizedBox(height: 12),
-                    // _buildActionTile(
-                    //   context,
-                    //   label: 'Log Out Portal',
-                    //   icon: AppIcons.logout,
-                    //   accentColor: AppTheme.neonPink,
-                    //   onTap: () => _handleLogout(context, controller),
-                    // ),
+                    const SizedBox(height: 12),
+                    _buildActionTile(
+                      context,
+                      label: 'Logout',
+                      icon: AppIcons.logout,
+                      accentColor: AppTheme.neonPink,
+                      onTap: () => _handleLogout(context, controller),
+                    ),
                   ],
                 ),
               ),
