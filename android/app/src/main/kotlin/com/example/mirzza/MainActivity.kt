@@ -1,4 +1,4 @@
-package com.zappkode.mirza
+package com.zappkode.demandai
 
 import io.flutter.embedding.android.FlutterActivity
 
