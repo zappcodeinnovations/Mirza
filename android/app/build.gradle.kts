@@ -45,7 +45,7 @@ android {
             keyPassword = keystoreProperties.getProperty("keyPassword")
             val storeFilePath = keystoreProperties.getProperty("storeFile")
             if (storeFilePath != null) {
-                storeFile = file(storeFilePath)
+                storeFile = rootProject.file(storeFilePath)
             }
             storePassword = keystoreProperties.getProperty("storePassword")
         }

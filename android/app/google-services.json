@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "751394663826",
+    "project_id": "zappkodedemandai",
+    "storage_bucket": "zappkodedemandai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:751394663826:android:0189ec55dbb900c45be54b",
+        "android_client_info": {
+          "package_name": "com.zappkode.demandai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "751394663826-ftrkpilbkbdq9rkin83c98agp0ciijrh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zappkode.demandai",
+            "certificate_hash": "b5bcaddc1b6bf042fe628a92a3faf8cc9428223a"
+          }
+        },
+        {
+          "client_id": "751394663826-gefndt5gfgvsgrdp0qo9e7nn152m8pi5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zappkode.demandai",
+            "certificate_hash": "e489498e0108a551c26d8a820f76259ad0ad3562"
+          }
+        },
+        {
+          "client_id": "751394663826-0pc4digdr100gcrajbqe3e9cpt2id2bt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_pHZEKQJz6rHGAaL_In1DlnPFCdNRTNk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "751394663826-0pc4digdr100gcrajbqe3e9cpt2id2bt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
