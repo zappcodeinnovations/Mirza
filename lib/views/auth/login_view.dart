@@ -451,25 +451,24 @@ class _LoginViewState extends State<LoginView> {
                             ),
                           ),
                         ),
-                        if (authController.isRegistrationEnabled)
-                          TextButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const RegisterView(),
-                                ),
-                              );
-                            },
-                            child: const Text(
-                              'Register Business',
-                              style: TextStyle(
-                                color: AppTheme.primaryBlue,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13,
+                        TextButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const RegisterView(),
                               ),
+                            );
+                          },
+                          child: const Text(
+                            'Register Business',
+                            style: TextStyle(
+                              color: AppTheme.primaryBlue,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
                             ),
                           ),
+                        ),
                       ],
                     ),
                   ],

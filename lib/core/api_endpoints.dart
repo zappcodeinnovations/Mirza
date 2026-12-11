@@ -1,5 +1,6 @@
 class ApiEndpoints {
-  static const String baseUrl = "https://mirza.zappcode.in/api/mobile/";
+  // static const String baseUrl = "https://mirza.zappcode.in/api/mobile/";
+  static const String baseUrl = "http://192.168.1.18:8000/api/";
 
   // Authentication & Signup Checks
   static const String registrationStatus = "registration-status/";
