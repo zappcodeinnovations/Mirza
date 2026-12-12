@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/auth_controller.dart';
+import '../core/api_client.dart';
 import '../core/app_theme.dart';
 import 'auth/login_view.dart';
 import 'main_navigation_shell.dart';
@@ -62,8 +63,8 @@ class _SplashViewState extends State<SplashView>
         listen: false,
       );
       isLoggedIn = await authController.checkAuthStatus().timeout(
-        const Duration(seconds: 2),
-        onTimeout: () => false,
+        const Duration(seconds: 4),
+        onTimeout: () async => await ApiClient().isLoggedIn(),
       );
     } catch (_) {
       isLoggedIn = false;

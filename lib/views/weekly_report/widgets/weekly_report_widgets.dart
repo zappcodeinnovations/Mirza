@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../core/app_theme.dart';
 import '../../../models/weekly_report_model.dart';
 
-final currencyFormatter = NumberFormat.currency(symbol: '€', decimalDigits: 0);
+final currencyFormatter = NumberFormat.currency(symbol: '₹', decimalDigits: 0);
 
 class WeeklyKpiCards extends StatelessWidget {
   final WeeklyKpisModel kpis;

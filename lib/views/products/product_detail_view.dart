@@ -209,7 +209,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                       Row(
                         children: [
                           Text(
-                            "£${product.retailPrice}",
+                            "₹${product.retailPrice}",
                             style: const TextStyle(
                               color: AppTheme.neonGreen,
                               fontSize: 34,
@@ -218,7 +218,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                           ),
                           const SizedBox(width: 14),
                           Text(
-                            "£${product.cost}",
+                            "₹${product.cost}",
                             style: const TextStyle(
                               color: Color(0xFF73807A),
                               fontSize: 18,
@@ -444,9 +444,9 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                             _buildDetailTile('Status', product.status),
                             _buildDetailTile(
                               'Retail Price',
-                              '£${product.retailPrice}',
+                              '₹${product.retailPrice}',
                             ),
-                            _buildDetailTile('Cost', '£${product.cost}'),
+                            _buildDetailTile('Cost', '₹${product.cost}'),
                           ],
                         ),
                       ),
@@ -491,7 +491,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                             ),
                             _buildDetailTile(
                               'Total Revenue',
-                              '£${product.sales.totalRevenue}',
+                              '₹${product.sales.totalRevenue}',
                             ),
                             _buildDetailTile(
                               'Total Return',
@@ -539,7 +539,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                                           ),
                                         ),
                                         Text(
-                                          '${platform.units} units | £${platform.revenue}',
+                                          '${platform.units} units | ₹${platform.revenue}',
                                           style: const TextStyle(
                                             color: Color(0xFF55605B),
                                           ),

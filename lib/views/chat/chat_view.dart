@@ -64,10 +64,10 @@ class _ChatViewState extends State<ChatView> {
       
       appBar: AppBar(
         title: const Text(
-          'Mirza AI Assistant',
+          'Demand AI Assistant',
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: AppTheme.neonGreen,
+            color: AppTheme.primaryBlue,
           ),
         ),
         backgroundColor: Colors.transparent,
@@ -240,7 +240,7 @@ class _ChatViewState extends State<ChatView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Mirza AI Assistant',
+                  'Demand AI Assistant',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

@@ -167,7 +167,7 @@ class _WeeklySalesViewState extends State<WeeklySalesView> {
   }
 
   Widget _buildKpisSection(ThemeData theme, WeeklySalesKpiModel kpis) {
-    final currencyFormatter = NumberFormat.currency(symbol: '£', decimalDigits: 0);
+    final currencyFormatter = NumberFormat.currency(symbol: '₹', decimalDigits: 0);
     final numberFormatter = NumberFormat.decimalPattern();
 
     return Container(
@@ -261,7 +261,7 @@ class _WeeklySalesViewState extends State<WeeklySalesView> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'Net: £${record.netSale.toStringAsFixed(2)}',
+                    'Net: ₹${record.netSale.toStringAsFixed(2)}',
                     style: theme.textTheme.titleSmall?.copyWith(
                       color: AppTheme.neonBlue,
                       fontWeight: FontWeight.bold,
@@ -272,7 +272,7 @@ class _WeeklySalesViewState extends State<WeeklySalesView> {
             ),
             const SizedBox(height: 4),
             Text(
-              'FY: ${record.financialYear} | Return: £${record.totalReturn.toStringAsFixed(2)}',
+              'FY: ${record.financialYear} | Return: ₹${record.totalReturn.toStringAsFixed(2)}',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withOpacity(0.7),
               ),

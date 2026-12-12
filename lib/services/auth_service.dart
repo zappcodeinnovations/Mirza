@@ -211,6 +211,7 @@ class AuthService {
   Future<bool> updateProfile({
     required String firstName,
     required String lastName,
+    required String companyName,
     required String mobileNumber,
     required String gender,
   }) async {
@@ -218,6 +219,8 @@ class AuthService {
       final body = {
         'first_name': firstName,
         'last_name': lastName,
+        'company_name': companyName,
+        'org_name': companyName,
         'mobile_number': mobileNumber,
         'gender': gender,
       };

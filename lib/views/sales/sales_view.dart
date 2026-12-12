@@ -170,7 +170,7 @@ class _SalesViewState extends State<SalesView> {
   }
 
   Widget _buildKpisSection(ThemeData theme, SalesKpiModel kpis) {
-    final currencyFormatter = NumberFormat.currency(symbol: '£', decimalDigits: 0);
+    final currencyFormatter = NumberFormat.currency(symbol: '₹', decimalDigits: 0);
     final numberFormatter = NumberFormat.decimalPattern();
 
     return Container(
@@ -267,7 +267,7 @@ class _SalesViewState extends State<SalesView> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    '£${record.totalAmount.toStringAsFixed(2)}',
+                    '₹${record.totalAmount.toStringAsFixed(2)}',
                     style: theme.textTheme.titleSmall?.copyWith(
                       color: AppTheme.neonBlue,
                       fontWeight: FontWeight.bold,

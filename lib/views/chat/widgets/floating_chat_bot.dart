@@ -206,7 +206,7 @@ class _FloatingChatBotState extends State<FloatingChatBot> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Mirza AI Assistant',
+                  'Demand AI Assistant',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

@@ -21,7 +21,7 @@ class DashboardView extends StatelessWidget {
     final controller = Provider.of<DashboardController>(context);
     final theme = Theme.of(context);
     final currencyFormatter = NumberFormat.currency(
-      symbol: '€',
+      symbol: '₹',
       decimalDigits: 2,
     );
     final numberFormatter = NumberFormat.decimalPattern();

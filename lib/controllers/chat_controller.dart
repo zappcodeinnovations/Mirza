@@ -7,7 +7,7 @@ class ChatController extends ChangeNotifier {
 
   final List<ChatMessage> _messages = [
     ChatMessage(
-      text: "Hello! I'm your Mirza Assistant. 🤖\n\nAsk me about SKU stock status (e.g., 'What is the stock of MK070338_05?'), returns KPI, sales forecasts, or competitive analysis!",
+      text: "Hello! I'm your Demand AI Assistant. 🤖\n\nAsk me about SKU stock status (e.g., 'What is the stock of MK070338_05?'), returns KPI, sales forecasts, or competitive analysis!",
       isUser: false,
       timestamp: DateTime.now(),
     ),
@@ -71,7 +71,7 @@ class ChatController extends ChangeNotifier {
   void clearChat() {
     _messages.clear();
     _messages.add(ChatMessage(
-      text: "Chat history cleared. How can I assist you with Mirza Internationals BI today?",
+      text: "Chat history cleared. How can I assist you with Demand AI today?",
       isUser: false,
       timestamp: DateTime.now(),
     ));

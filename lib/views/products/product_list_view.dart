@@ -821,7 +821,7 @@ class _ProductListViewState extends State<ProductListView> {
                       child: _buildPriceCard(
                         context: context,
                         title: "Retail Price",
-                        value: "£${product.retailPrice}",
+                        value: "₹${product.retailPrice}",
                         color: AppTheme.neonGreen,
                       ),
                     ),
@@ -830,7 +830,7 @@ class _ProductListViewState extends State<ProductListView> {
                       child: _buildPriceCard(
                         context: context,
                         title: "Cost",
-                        value: "£${product.cost}",
+                        value: "₹${product.cost}",
                         color: AppTheme.neonOrange,
                       ),
                     ),

@@ -284,7 +284,7 @@ class TrendMerchandiseCard extends StatelessWidget {
               children: [
                 const Text("Avg Price", style: TextStyle(color: Color(0xFF55605B))),
                 Text(
-                  "£${merchandise.priceContext!.avgPrice.toStringAsFixed(2)}",
+                  "₹${merchandise.priceContext!.avgPrice.toStringAsFixed(2)}",
                   style: const TextStyle(color: Color(0xFF223025), fontWeight: FontWeight.bold),
                 ),
               ],
@@ -295,7 +295,7 @@ class TrendMerchandiseCard extends StatelessWidget {
               children: [
                 const Text("Sweet Spot", style: TextStyle(color: Color(0xFF55605B))),
                 Text(
-                  "£${merchandise.priceContext!.sweetLow.toStringAsFixed(2)} - £${merchandise.priceContext!.sweetHigh.toStringAsFixed(2)}",
+                  "₹${merchandise.priceContext!.sweetLow.toStringAsFixed(2)} - ₹${merchandise.priceContext!.sweetHigh.toStringAsFixed(2)}",
                   style: const TextStyle(color: Color(0xFF223025), fontWeight: FontWeight.bold),
                 ),
               ],

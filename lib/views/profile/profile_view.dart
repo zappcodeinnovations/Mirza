@@ -124,7 +124,7 @@ class _ProfileViewState extends State<ProfileView> {
                         borderRadius: BorderRadius.circular(28),
                         boxShadow: [
                           BoxShadow(
-                            color: AppTheme.neonGreen.withOpacity(0.18),
+                            color: AppTheme.primaryBlue.withValues(alpha: 0.18),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           ),
@@ -137,19 +137,19 @@ class _ProfileViewState extends State<ProfileView> {
                             height: 92,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Colors.white.withOpacity(0.16),
+                              color: Colors.white.withValues(alpha: 0.16),
                               border: Border.all(
-                                color: Colors.white.withOpacity(0.25),
+                                color: Colors.white.withValues(alpha: 0.25),
                                 width: 1.4,
                               ),
                             ),
                             child: Center(
                               child: Text(
-                                user?.firstName.isNotEmpty == true
+                                (user?.firstName.isNotEmpty == true)
                                     ? user!.firstName[0].toUpperCase()
-                                    : user?.username.isNotEmpty == true
-                                    ? user!.username[0].toUpperCase()
-                                    : 'U',
+                                    : (user?.email.isNotEmpty == true)
+                                        ? user!.email[0].toUpperCase()
+                                        : 'U',
                                 style: const TextStyle(
                                   fontSize: 32,
                                   fontWeight: FontWeight.w800,
@@ -160,24 +160,27 @@ class _ProfileViewState extends State<ProfileView> {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            user?.firstName.isNotEmpty == true
-                                ? '${user!.firstName} ${user.lastName}'
-                                : 'System Operator',
+                            (user?.firstName.isNotEmpty == true)
+                                ? '${user!.firstName} ${user.lastName}'.trim()
+                                : (user?.email.isNotEmpty == true ? user!.email : 'My Account'),
                             style: theme.textTheme.headlineMedium?.copyWith(
-                              fontSize: 22,
+                              fontSize: 20,
                               color: Colors.white,
+                              fontWeight: FontWeight.w800,
                             ),
                             textAlign: TextAlign.center,
                           ),
-                          const SizedBox(height: 6),
-                          Text(
-                            '@${user?.username ?? 'testuser'}',
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
+                          if (user?.firstName.isNotEmpty == true && user?.email.isNotEmpty == true) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              user!.email,
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
@@ -190,54 +193,56 @@ class _ProfileViewState extends State<ProfileView> {
                         children: [
                           _buildInfoRow(
                             context,
-                            icon: AppIcons.accountBox,
-                            keyLabel: 'User ID',
-                            value: user?.userId ?? '12',
+                            icon: Icons.mail_outline_rounded,
+                            keyLabel: 'Email Address / User ID',
+                            value: user!.userId
                           ),
-                          const SizedBox(height: 14),
-                          Divider(color: colorScheme.outlineVariant, height: 1),
-                          const SizedBox(height: 14),
-                          _buildInfoRow(
-                            context,
-                            icon: AppIcons.email,
-                            keyLabel: 'Email Address',
-                            value: user?.email.isNotEmpty == true
-                                ? user!.email
-                                : 'operator@mirza.com',
-                          ),
-                          const SizedBox(height: 14),
-                          Divider(color: colorScheme.outlineVariant, height: 1),
-                          const SizedBox(height: 14),
-                          _buildInfoRow(
-                            context,
-                            icon: AppIcons.call,
-                            keyLabel: 'Phone Number',
-                            value: user?.mobileNumber.isNotEmpty == true
-                                ? user!.mobileNumber
-                                : '+91 76660 48941',
-                          ),
-                          const SizedBox(height: 14),
-                          Divider(color: colorScheme.outlineVariant, height: 1),
-                          const SizedBox(height: 14),
-                          _buildInfoRow(
-                            context,
-                            icon: AppIcons.male,
-                            keyLabel: 'Gender Group',
-                            value: user?.gender.isNotEmpty == true
-                                ? user!.gender
-                                : 'Male',
-                          ),
+                          if (user.companyName.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            Divider(color: colorScheme.outlineVariant, height: 1),
+                            const SizedBox(height: 14),
+                            _buildInfoRow(
+                              context,
+                              icon: Icons.business_rounded,
+                              keyLabel: 'Company Name',
+                              value: user.companyName,
+                            ),
+                          ],
+                          if (user.mobileNumber.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            Divider(color: colorScheme.outlineVariant, height: 1),
+                            const SizedBox(height: 14),
+                            _buildInfoRow(
+                              context,
+                              icon: Icons.phone_android_rounded,
+                              keyLabel: 'Phone Number',
+                              value: user.mobileNumber,
+                            ),
+                          ],
+                          if (user.gender.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            Divider(color: colorScheme.outlineVariant, height: 1),
+                            const SizedBox(height: 14),
+                            _buildInfoRow(
+                              context,
+                              icon: Icons.person_outline_rounded,
+                              keyLabel: 'Gender',
+                              value: user.gender,
+                            ),
+                          ],
                         ],
                       ),
                     ),
                     const SizedBox(height: 24),
-                    _buildSectionTitle(context, 'Security & Session'),
+                    _buildSectionTitle(context, 'Account Management'),
                     const SizedBox(height: 12),
                     _buildActionTile(
                       context,
-                      label: 'Update Profile Details',
-                      icon: AppIcons.editNote,
-                      accentColor: AppTheme.neonBlue,
+                      label: (user.firstName.isNotEmpty || user.mobileNumber.isNotEmpty || user.companyName.isNotEmpty)
+                          ? 'Edit Profile Details'
+                          : 'Fill Profile Details',
+                      icon: Icons.edit_note_rounded,
+                      accentColor: AppTheme.primaryBlue,
                       onTap: () => _showUpdateProfileSheet(context, controller),
                     ),
                     const SizedBox(height: 12),
@@ -395,14 +400,21 @@ class _ProfileViewState extends State<ProfileView> {
     final lNameController = TextEditingController(
       text: controller.currentUser?.lastName,
     );
+    final companyController = TextEditingController(
+      text: controller.currentUser?.companyName,
+    );
     final phoneController = TextEditingController(
       text: controller.currentUser?.mobileNumber,
     );
-    final genderController = TextEditingController(
-      text: controller.currentUser?.gender.isEmpty == true
-          ? 'Male'
-          : controller.currentUser?.gender,
-    );
+
+    String selectedGender = controller.currentUser?.gender.isNotEmpty == true
+        ? controller.currentUser!.gender
+        : 'Male';
+
+    final genderOptions = ['Male', 'Female', 'Other'];
+    if (!genderOptions.contains(selectedGender)) {
+      selectedGender = 'Male';
+    }
 
     showModalBottomSheet(
       context: context,
@@ -413,93 +425,106 @@ class _ProfileViewState extends State<ProfileView> {
       ),
       builder: (sheetContext) {
         final theme = Theme.of(sheetContext);
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
-            top: 24,
-            left: 20,
-            right: 20,
-          ),
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Update Profile',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
+                top: 24,
+                left: 20,
+                right: 20,
+              ),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Update Profile',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Edit your account details below.',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: fNameController,
+                      decoration: const InputDecoration(labelText: 'First Name'),
+                    ),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      controller: lNameController,
+                      decoration: const InputDecoration(labelText: 'Last Name'),
+                    ),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      controller: companyController,
+                      decoration: const InputDecoration(labelText: 'Company Name'),
+                    ),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      controller: phoneController,
+                      decoration: const InputDecoration(labelText: 'Mobile Number'),
+                      keyboardType: TextInputType.phone,
+                    ),
+                    const SizedBox(height: 14),
+                    DropdownButtonFormField<String>(
+                      initialValue: selectedGender,
+                      decoration: const InputDecoration(labelText: 'Gender'),
+                      items: genderOptions.map((g) {
+                        return DropdownMenuItem<String>(
+                          value: g,
+                          child: Text(g),
+                        );
+                      }).toList(),
+                      onChanged: (val) {
+                        if (val != null) {
+                          setSheetState(() {
+                            selectedGender = val;
+                          });
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 20),
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        if (!formKey.currentState!.validate()) return;
+                        controller
+                            .updateProfile(
+                              firstName: fNameController.text.trim(),
+                              lastName: lNameController.text.trim(),
+                              companyName: companyController.text.trim(),
+                              mobileNumber: phoneController.text.trim(),
+                              gender: selectedGender,
+                            )
+                            .then((ok) {
+                              if (ok) {
+                                Navigator.pop(sheetContext);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Profile details updated successfully!',
+                                    ),
+                                    backgroundColor: AppTheme.neonGreen,
+                                  ),
+                                );
+                              }
+                            });
+                      },
+                      icon: const Icon(AppIcons.check),
+                      label: const Text('SAVE CHANGES'),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  'Edit your portal identity details.',
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: fNameController,
-                  decoration: const InputDecoration(labelText: 'First Name'),
-                  validator: (v) =>
-                      v?.trim().isEmpty == true ? 'Cannot be empty' : null,
-                ),
-                const SizedBox(height: 14),
-                TextFormField(
-                  controller: lNameController,
-                  decoration: const InputDecoration(labelText: 'Last Name'),
-                  validator: (v) =>
-                      v?.trim().isEmpty == true ? 'Cannot be empty' : null,
-                ),
-                const SizedBox(height: 14),
-                TextFormField(
-                  controller: phoneController,
-                  decoration: const InputDecoration(labelText: 'Mobile Number'),
-                  keyboardType: TextInputType.phone,
-                  validator: (v) =>
-                      v?.trim().isEmpty == true ? 'Cannot be empty' : null,
-                ),
-                const SizedBox(height: 14),
-                TextFormField(
-                  controller: genderController,
-                  decoration: const InputDecoration(
-                    labelText: 'Gender (Male/Female/Other)',
-                  ),
-                  validator: (v) =>
-                      v?.trim().isEmpty == true ? 'Cannot be empty' : null,
-                ),
-                const SizedBox(height: 20),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    if (!formKey.currentState!.validate()) return;
-                    controller
-                        .updateProfile(
-                          firstName: fNameController.text.trim(),
-                          lastName: lNameController.text.trim(),
-                          mobileNumber: phoneController.text.trim(),
-                          gender: genderController.text.trim(),
-                        )
-                        .then((ok) {
-                          if (ok) {
-                            Navigator.pop(sheetContext);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Profile details updated successfully!',
-                                ),
-                                backgroundColor: AppTheme.neonGreen,
-                              ),
-                            );
-                          }
-                        });
-                  },
-                  icon: const Icon(AppIcons.check),
-                  label: const Text('SAVE CHANGES'),
-                ),
-                const SizedBox(height: 24),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         );
       },
     );
@@ -560,10 +585,12 @@ class _ProfileViewState extends State<ProfileView> {
                   obscureText: true,
                   decoration: const InputDecoration(labelText: 'New Password'),
                   validator: (v) {
-                    if (v == null || v.isEmpty)
+                    if (v == null || v.isEmpty) {
                       return 'Please specify new password';
-                    if (v.length < 6)
+                    }
+                    if (v.length < 6) {
                       return 'Password must be at least 6 characters long';
+                    }
                     return null;
                   },
                 ),

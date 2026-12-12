@@ -207,7 +207,7 @@ class _NewLaunchDetailViewState extends State<NewLaunchDetailView> {
 
                       /// PRICE
                       Text(
-                        "£${product.retailPrice}",
+                        "₹${product.retailPrice}",
                         style: const TextStyle(
                           color: AppTheme.neonGreen,
                           fontSize: 34,
@@ -248,15 +248,15 @@ class _NewLaunchDetailViewState extends State<NewLaunchDetailView> {
                         title: 'Sales & Revenue',
                         children: [
                           _buildDetailTile('Total Units Sold', '${sales.all}'),
-                          _buildDetailTile('Total Revenue', '£${revenue.all}'),
+                          _buildDetailTile('Total Revenue', '₹${revenue.all}'),
                           const SizedBox(height: 12),
                           Row(
                             children: [
-                              _buildMetricBox('4 Weeks', '${sales.w4} u', '£${revenue.w4}', AppTheme.neonBlue),
+                              _buildMetricBox('4 Weeks', '${sales.w4} u', '₹${revenue.w4}', AppTheme.neonBlue),
                               const SizedBox(width: 10),
-                              _buildMetricBox('8 Weeks', '${sales.w8} u', '£${revenue.w8}', AppTheme.neonPurple),
+                              _buildMetricBox('8 Weeks', '${sales.w8} u', '₹${revenue.w8}', AppTheme.neonPurple),
                               const SizedBox(width: 10),
-                              _buildMetricBox('12 Weeks', '${sales.w12} u', '£${revenue.w12}', AppTheme.neonOrange),
+                              _buildMetricBox('12 Weeks', '${sales.w12} u', '₹${revenue.w12}', AppTheme.neonOrange),
                             ],
                           ),
                         ],
@@ -268,7 +268,7 @@ class _NewLaunchDetailViewState extends State<NewLaunchDetailView> {
                         title: 'Forecasting',
                         children: [
                           _buildDetailTile('Forecast Units', '${forecast.forecastUnits}'),
-                          _buildDetailTile('Expected Revenue', '£${forecast.expectedRevenue}'),
+                          _buildDetailTile('Expected Revenue', '₹${forecast.expectedRevenue}'),
                           _buildDetailTile('Order Recommendation', '${forecast.orderRecommendation}'),
                           _buildDetailTile('Avg Weekly Forecast', '${forecast.avgWeeklyForecast}'),
                           _buildDetailTile('Horizon', '${forecast.horizonWeeks} weeks'),

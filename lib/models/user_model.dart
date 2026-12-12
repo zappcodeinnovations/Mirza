@@ -3,6 +3,7 @@ class UserModel {
   final String username;
   final String firstName;
   final String lastName;
+  final String companyName;
   final String email;
   final String mobileNumber;
   final String gender;
@@ -14,6 +15,7 @@ class UserModel {
     required this.username,
     required this.firstName,
     required this.lastName,
+    required this.companyName,
     required this.email,
     required this.mobileNumber,
     required this.gender,
@@ -27,6 +29,7 @@ class UserModel {
       username: json['username']?.toString() ?? '',
       firstName: json['first_name']?.toString() ?? '',
       lastName: json['last_name']?.toString() ?? '',
+      companyName: json['company_name']?.toString() ?? json['org_name']?.toString() ?? json['client_company']?.toString() ?? '',
       email: json['email']?.toString() ?? '',
       mobileNumber: json['mobile_number']?.toString() ?? '',
       gender: json['gender']?.toString() ?? '',
@@ -41,6 +44,7 @@ class UserModel {
       'username': username,
       'first_name': firstName,
       'last_name': lastName,
+      'company_name': companyName,
       'email': email,
       'mobile_number': mobileNumber,
       'gender': gender,

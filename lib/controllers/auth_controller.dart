@@ -29,28 +29,31 @@ class AuthController extends ChangeNotifier {
   Future<bool> checkAuthStatus() async {
     _isLoading = true;
     _errorMessage = null;
-    notifyListeners();
 
     try {
-      // Check server signup availability in background
-      _isRegistrationEnabled = await _authService.checkRegistrationEnabled();
-      _isAdminRegistrationEnabled = await _authService.checkAdminRegistrationEnabled();
-      
       final loggedIn = await _apiClient.isLoggedIn();
+
+      // Non-blocking background checks
+      _authService.checkRegistrationEnabled().then((v) => _isRegistrationEnabled = v).catchError((_) => false);
+      _authService.checkAdminRegistrationEnabled().then((v) => _isAdminRegistrationEnabled = v).catchError((_) => false);
+
       if (loggedIn) {
-        _currentUser = await _authService.getProfile();
-        if (_currentUser == null) {
-          // Token might be stale or invalid, clear
-          await _apiClient.clearSession();
-        }
+        try {
+          _currentUser = await _authService.getProfile().timeout(
+            const Duration(seconds: 3),
+            onTimeout: () => null,
+          );
+        } catch (_) {}
+        return true;
       }
+      return false;
     } catch (e) {
       _errorMessage = e.toString();
+      return false;
     } finally {
       _isLoading = false;
       notifyListeners();
     }
-    return isAuthenticated;
   }
 
   // Reload user profile in settings/profile screens
@@ -207,6 +210,7 @@ class AuthController extends ChangeNotifier {
   Future<bool> updateProfile({
     required String firstName,
     required String lastName,
+    required String companyName,
     required String mobileNumber,
     required String gender,
   }) async {
@@ -218,6 +222,7 @@ class AuthController extends ChangeNotifier {
       final success = await _authService.updateProfile(
         firstName: firstName,
         lastName: lastName,
+        companyName: companyName,
         mobileNumber: mobileNumber,
         gender: gender,
       );
