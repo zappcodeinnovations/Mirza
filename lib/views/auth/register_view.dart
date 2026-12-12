@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../controllers/auth_controller.dart';
-import '../../core/app_icons.dart';
 import '../../core/app_theme.dart';
 
 class RegisterView extends StatefulWidget {
@@ -31,7 +30,7 @@ class _RegisterViewState extends State<RegisterView> {
 
     final authController = Provider.of<AuthController>(context, listen: false);
     final success = await authController.register(
-      username: _usernameController.text.trim(),
+      email: _usernameController.text.trim(),
       password: _passwordController.text.trim(),
       confirmPassword: _confirmPasswordController.text.trim(),
     );
@@ -61,11 +60,12 @@ class _RegisterViewState extends State<RegisterView> {
     final authController = Provider.of<AuthController>(context);
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(AppIcons.back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppTheme.deepNavy),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -83,16 +83,16 @@ class _RegisterViewState extends State<RegisterView> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppTheme.darkSurface,
+                      color: AppTheme.softBlueBg,
                       border: Border.all(
-                        color: AppTheme.darkAccent,
+                        color: AppTheme.primaryBlue.withValues(alpha: 0.3),
                         width: 1.5,
                       ),
                     ),
                     child: const Icon(
-                      AppIcons.addUser,
+                      Icons.person_add_alt_1_rounded,
                       size: 40,
-                      color: AppTheme.neonOrange,
+                      color: AppTheme.primaryBlue,
                     ),
                   ),
                 ),
@@ -102,35 +102,63 @@ class _RegisterViewState extends State<RegisterView> {
                 Center(
                   child: Text(
                     "Create Account",
-                    style: Theme.of(
-                      context,
-                    ).textTheme.displayLarge?.copyWith(fontSize: 28),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.deepNavy,
+                        ),
                   ),
                 ),
                 const SizedBox(height: 6),
                 Center(
                   child: Text(
                     "Sign up to get started with Mirza BI",
-                    style: Theme.of(context).textTheme.bodyMedium,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: AppTheme.textSecondary,
+                        ),
                   ),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: 36),
 
-                // Username Field
+                // Email Address Field
                 TextFormField(
                   controller: _usernameController,
-                  decoration: const InputDecoration(
-                    labelText: "Username",
-                    hintText: "Enter desired username",
-                    prefixIcon: Icon(AppIcons.person, color: Color(0xFF475569)),
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: InputDecoration(
+                    labelText: "Email Address",
+                    hintText: "Enter your email address",
+                    filled: true,
+                    fillColor: const Color(0xFFF8FAFC),
+                    prefixIcon: const Icon(
+                      Icons.mail_outline_rounded,
+                      color: AppTheme.textSecondary,
+                      size: 20,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppTheme.borderColor),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppTheme.borderColor),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(
+                        color: AppTheme.primaryBlue,
+                        width: 1.5,
+                      ),
+                    ),
                   ),
-                  style: const TextStyle(color: Colors.black),
+                  style: const TextStyle(color: AppTheme.textPrimary, fontSize: 14),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return "Please enter a username";
+                      return "Please enter your email address";
                     }
-                    if (value.trim().length < 4) {
-                      return "Username must be at least 4 characters long";
+                    if (!RegExp(
+                      r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                    ).hasMatch(value.trim())) {
+                      return "Please enter a valid email address";
                     }
                     return null;
                   },
@@ -144,14 +172,20 @@ class _RegisterViewState extends State<RegisterView> {
                   decoration: InputDecoration(
                     labelText: "Password",
                     hintText: "Create secure password",
+                    filled: true,
+                    fillColor: const Color(0xFFF8FAFC),
                     prefixIcon: const Icon(
-                      AppIcons.lock,
-                      color: Color(0xFF475569),
+                      Icons.lock_outline_rounded,
+                      color: AppTheme.textSecondary,
+                      size: 20,
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? AppIcons.hide : AppIcons.show,
-                        color: const Color(0xFF475569),
+                        _obscurePassword
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: AppTheme.textSecondary,
+                        size: 20,
                       ),
                       onPressed: () {
                         setState(() {
@@ -159,8 +193,23 @@ class _RegisterViewState extends State<RegisterView> {
                         });
                       },
                     ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppTheme.borderColor),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppTheme.borderColor),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(
+                        color: AppTheme.primaryBlue,
+                        width: 1.5,
+                      ),
+                    ),
                   ),
-                  style: const TextStyle(color: Colors.black),
+                  style: const TextStyle(color: AppTheme.textPrimary, fontSize: 14),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Please enter a password";
@@ -171,21 +220,39 @@ class _RegisterViewState extends State<RegisterView> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
 
                 // Confirm Password Field
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: _obscurePassword,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: "Confirm Password",
                     hintText: "Repeat secure password",
-                    prefixIcon: Icon(
-                      AppIcons.lockReset,
-                      color: Color(0xFF475569),
+                    filled: true,
+                    fillColor: const Color(0xFFF8FAFC),
+                    prefixIcon: const Icon(
+                      Icons.lock_reset_rounded,
+                      color: AppTheme.textSecondary,
+                      size: 20,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppTheme.borderColor),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppTheme.borderColor),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(
+                        color: AppTheme.primaryBlue,
+                        width: 1.5,
+                      ),
                     ),
                   ),
-                  style: const TextStyle(color: Colors.black),
+                  style: const TextStyle(color: AppTheme.textPrimary, fontSize: 14),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Please confirm your password";
@@ -196,19 +263,19 @@ class _RegisterViewState extends State<RegisterView> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 30),
+                const SizedBox(height: 28),
 
                 // Submit Button
                 Container(
-                  height: 56,
+                  height: 52,
                   decoration: BoxDecoration(
-                    gradient: AppTheme.orangePinkGradient,
-                    borderRadius: BorderRadius.circular(16),
+                    gradient: AppTheme.primaryGradient,
+                    borderRadius: BorderRadius.circular(14),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.neonOrange.withOpacity(0.3),
-                        blurRadius: 15,
-                        offset: const Offset(0, 5),
+                        color: AppTheme.primaryBlue.withValues(alpha: 0.3),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
                       ),
                     ],
                   ),
@@ -220,15 +287,15 @@ class _RegisterViewState extends State<RegisterView> {
                       backgroundColor: Colors.transparent,
                       shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     child: authController.isLoading
                         ? const SizedBox(
-                            width: 24,
-                            height: 24,
+                            width: 22,
+                            height: 22,
                             child: CircularProgressIndicator(
-                              strokeWidth: 2.5,
+                              strokeWidth: 2.4,
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 Colors.white,
                               ),

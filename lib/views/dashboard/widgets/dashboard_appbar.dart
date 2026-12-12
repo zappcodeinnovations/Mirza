@@ -49,26 +49,24 @@ class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
       /// =========================
       /// CENTER LOGO
       /// =========================
-      title: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          /// BRAND NAME
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                "MIRZA",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.2,
-                  color: AppTheme.neonGreen,
-                ),
-              ),
-            ],
+      title: RichText(
+        text: const TextSpan(
+          style: TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.w800,
+            color: AppTheme.deepNavy,
+            letterSpacing: -0.3,
           ),
-        ],
+          children: [
+            TextSpan(text: 'Demand '),
+            TextSpan(
+              text: 'AI',
+              style: TextStyle(
+                color: AppTheme.primaryBlue,
+              ),
+            ),
+          ],
+        ),
       ),
 
       actions: [

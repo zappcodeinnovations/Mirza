@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import '../core/api_client.dart';
 import '../core/api_endpoints.dart';
 import '../models/user_model.dart';
 
 class AuthService {
   final ApiClient _apiClient = ApiClient();
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
 
   // Check if registration is allowed on the server
   Future<bool> checkRegistrationEnabled() async {
@@ -12,11 +15,11 @@ class AuthService {
       final response = await _apiClient.get(ApiEndpoints.registrationStatus, requireAuth: false);
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        return data['registration_enabled'] as bool? ?? false;
+        return data['registration_enabled'] as bool? ?? true;
       }
-      return false;
+      return true; // Default to true if endpoint not present
     } catch (_) {
-      return false;
+      return true;
     }
   }
 
@@ -26,34 +29,42 @@ class AuthService {
       final response = await _apiClient.get(ApiEndpoints.isEnabled, requireAuth: false);
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        return data['is_enabled'] as bool? ?? false;
+        return data['is_enabled'] as bool? ?? true;
       }
-      return false;
+      return true;
     } catch (_) {
-      return false;
+      return true;
     }
   }
 
-  // Register a new account
+  // Register a new account (sending email, password, confirm_password)
   Future<Map<String, dynamic>> register({
-    required String username,
+    required String email,
     required String password,
     required String confirmPassword,
   }) async {
     try {
       final body = {
-        'username': username,
+        'email': email,
+        'username': email,
         'password': password,
         'confirm_password': confirmPassword,
       };
       final response = await _apiClient.post(ApiEndpoints.register, body: body, requireAuth: false);
       final data = jsonDecode(response.body);
-      
-      return {
-        'success': data['success'] as bool? ?? response.statusCode == 200 || response.statusCode == 210,
-        'message': data['message']?.toString() ?? 'Registration status received.',
-        'user_id': data['user_id']?.toString() ?? '',
-      };
+
+      if ((response.statusCode == 200 || response.statusCode == 201) &&
+          (data['success'] == true || data['tokens'] != null)) {
+        return {
+          'success': true,
+          'message': data['message']?.toString() ?? 'Registration successful.',
+        };
+      } else {
+        return {
+          'success': false,
+          'message': data['message']?.toString() ?? 'Registration failed.',
+        };
+      }
     } catch (e) {
       return {'success': false, 'message': 'Register error: $e'};
     }
@@ -96,13 +107,15 @@ class AuthService {
   Future<Map<String, dynamic>> login({
     required String username,
     required String password,
+    String? fcmToken,
+    String? deviceId,
   }) async {
     try {
       final body = {
         'username': username,
         'password': password,
-        'device_id': 'flutter-mobile-client',
-        'fcm_token': 'fcm-placeholder-token',
+        'device_id': deviceId ?? 'flutter-mobile-client',
+        'fcm_token': fcmToken ?? 'fcm-placeholder-token',
       };
       final response = await _apiClient.post(ApiEndpoints.login, body: body, requireAuth: false);
       final data = jsonDecode(response.body);
@@ -120,6 +133,61 @@ class AuthService {
       }
     } catch (e) {
       return {'success': false, 'message': 'Login server error: $e'};
+    }
+  }
+
+  // Log in using Google Sign-In (sending email, fcm_token, and device_id)
+  Future<Map<String, dynamic>> loginWithGoogle({
+    String? fcmToken,
+    String? deviceId,
+  }) async {
+    try {
+      // Clear previous cached session so account selector dialog pops up every time
+      try {
+        await _googleSignIn.signOut();
+      } catch (_) {}
+
+      final googleUser = await _googleSignIn.signIn();
+      if (googleUser == null) {
+        return {'success': false, 'message': 'Google Sign-In was cancelled.'};
+      }
+
+      final String email = googleUser.email;
+      final String token = fcmToken ?? 'fcm-placeholder-token';
+      final String devId = deviceId ?? 'flutter-mobile-client';
+
+      final body = {
+        'email': email,
+        'fcm_token': token,
+        'device_id': devId,
+      };
+
+      debugPrint('==> Google Auth Request Body: $body');
+
+      final response = await _apiClient.post(
+        ApiEndpoints.googleAuth,
+        body: body,
+        requireAuth: false,
+      );
+
+      debugPrint('==> Google Auth Response [${response.statusCode}]: ${response.body}');
+
+      final data = jsonDecode(response.body);
+
+      if ((response.statusCode == 200 || response.statusCode == 201) &&
+          (data['success'] == true || data['tokens'] != null)) {
+        final tokens = data['tokens'];
+        if (tokens != null) {
+          final String access = tokens['access'] ?? '';
+          final String refresh = tokens['refresh'] ?? '';
+          await _apiClient.saveTokens(access, refresh);
+        }
+        return {'success': true, 'message': data['message'] ?? 'Google login successful'};
+      } else {
+        return {'success': false, 'message': data['message'] ?? 'Google authentication failed'};
+      }
+    } catch (e) {
+      return {'success': false, 'message': 'Google Sign-In error: $e'};
     }
   }
 
@@ -253,6 +321,7 @@ class AuthService {
   // Logout session
   Future<void> logout() async {
     try {
+      await _googleSignIn.signOut();
       final refreshToken = await _apiClient.getRefreshToken();
       if (refreshToken != null && refreshToken.isNotEmpty) {
         final body = {'refresh': refreshToken};

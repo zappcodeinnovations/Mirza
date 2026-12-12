@@ -1,6 +1,6 @@
 class ApiEndpoints {
-  // static const String baseUrl = "https://mirza.zappcode.in/api/mobile/";
-  static const String baseUrl = "http://192.168.1.18:8000/api/";
+  static const String baseUrl = "https://mirza.zappcode.in/api/mobile/";
+  // static const String baseUrl = "http://192.168.1.7:8000/api/";
 
   // Authentication & Signup Checks
   static const String registrationStatus = "registration-status/";
@@ -8,6 +8,7 @@ class ApiEndpoints {
   static const String register = "register/";
   static const String registerAdmin = "register-admin/";
   static const String login = "login/";
+  static const String googleAuth = "auth/google/";
   static const String logout = "logout/";
   static const String tokenRefresh = "token/refresh/";
   static const String deleteAccount = "admin/delete-account/";

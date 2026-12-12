@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../controllers/auth_controller.dart';
-import '../../core/app_icons.dart';
 import '../../core/app_theme.dart';
 
 class ForgotPasswordView extends StatefulWidget {
@@ -112,16 +111,17 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     final authController = Provider.of<AuthController>(context);
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(AppIcons.back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppTheme.deepNavy),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           "Reset Password",
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.deepNavy),
         ),
       ),
       body: Padding(
@@ -161,9 +161,9 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
           height: 36,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: active ? AppTheme.neonBlue : AppTheme.darkSurface,
+            color: active ? AppTheme.primaryBlue : const Color(0xFFE2E8F0),
             border: Border.all(
-              color: active ? AppTheme.neonBlue : AppTheme.darkAccent,
+              color: active ? AppTheme.primaryBlue : const Color(0xFFCBD5E1),
               width: 2,
             ),
           ),
@@ -171,7 +171,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
             child: Text(
               "$stepNum",
               style: TextStyle(
-                color: active ? Colors.white : const Color(0xFF475569),
+                color: active ? Colors.white : AppTheme.textSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -182,7 +182,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
           label,
           style: TextStyle(
             fontSize: 11,
-            color: active ? Colors.white : const Color(0xFF475569),
+            color: active ? AppTheme.primaryBlue : AppTheme.textSecondary,
             fontWeight: active ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -194,7 +194,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     return Expanded(
       child: Container(
         height: 2,
-        color: active ? AppTheme.neonBlue : AppTheme.darkAccent,
+        color: active ? AppTheme.primaryBlue : const Color(0xFFCBD5E1),
         margin: const EdgeInsets.only(bottom: 18),
       ),
     );
@@ -209,22 +209,48 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
           children: [
             Text(
               "Forgot your password?",
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: AppTheme.deepNavy,
+                    fontWeight: FontWeight.w800,
+                  ),
             ),
             const SizedBox(height: 10),
             Text(
               "Enter your registered email address and we'll send you an OTP to verify your account identity.",
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppTheme.textSecondary,
+                  ),
             ),
             const SizedBox(height: 30),
             TextFormField(
               controller: _emailController,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: "Email Address",
                 hintText: "example@gmail.com",
-                prefixIcon: Icon(AppIcons.email),
+                filled: true,
+                fillColor: const Color(0xFFF8FAFC),
+                prefixIcon: const Icon(
+                  Icons.mail_outline_rounded,
+                  color: AppTheme.textSecondary,
+                  size: 20,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(
+                    color: AppTheme.primaryBlue,
+                    width: 1.5,
+                  ),
+                ),
               ),
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: AppTheme.textPrimary, fontSize: 14),
               keyboardType: TextInputType.emailAddress,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
@@ -255,22 +281,48 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
           children: [
             Text(
               "Enter Verification Code",
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: AppTheme.deepNavy,
+                    fontWeight: FontWeight.w800,
+                  ),
             ),
             const SizedBox(height: 10),
             Text(
               "We have sent a 6-digit OTP code to ${_emailController.text}. Please enter the code below to continue.",
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppTheme.textSecondary,
+                  ),
             ),
             const SizedBox(height: 30),
             TextFormField(
               controller: _otpController,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: "OTP Verification Code",
                 hintText: "Enter 6-digit OTP",
-                prefixIcon: Icon(AppIcons.security),
+                filled: true,
+                fillColor: const Color(0xFFF8FAFC),
+                prefixIcon: const Icon(
+                  Icons.shield_outlined,
+                  color: AppTheme.textSecondary,
+                  size: 20,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(
+                    color: AppTheme.primaryBlue,
+                    width: 1.5,
+                  ),
+                ),
               ),
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: AppTheme.textPrimary, fontSize: 14),
               keyboardType: TextInputType.number,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
@@ -299,23 +351,49 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
           children: [
             Text(
               "Define New Password",
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: AppTheme.deepNavy,
+                    fontWeight: FontWeight.w800,
+                  ),
             ),
             const SizedBox(height: 10),
             Text(
               "Specify your secure new login password below.",
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppTheme.textSecondary,
+                  ),
             ),
             const SizedBox(height: 30),
             TextFormField(
               controller: _newPasswordController,
               obscureText: true,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: "New Password",
                 hintText: "Enter secure new password",
-                prefixIcon: Icon(AppIcons.lock),
+                filled: true,
+                fillColor: const Color(0xFFF8FAFC),
+                prefixIcon: const Icon(
+                  Icons.lock_outline_rounded,
+                  color: AppTheme.textSecondary,
+                  size: 20,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(
+                    color: AppTheme.primaryBlue,
+                    width: 1.5,
+                  ),
+                ),
               ),
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: AppTheme.textPrimary, fontSize: 14),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Please enter a password";
@@ -344,10 +422,17 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     VoidCallback onPressed,
   ) {
     return Container(
-      height: 56,
+      height: 52,
       decoration: BoxDecoration(
-        gradient: AppTheme.purpleBlueGradient,
-        borderRadius: BorderRadius.circular(16),
+        gradient: AppTheme.primaryGradient,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.primaryBlue.withValues(alpha: 0.3),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
@@ -355,7 +440,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
           ),
         ),
         child: loading

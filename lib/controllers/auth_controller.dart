@@ -74,7 +74,7 @@ class AuthController extends ChangeNotifier {
 
   // Handle User Registration
   Future<bool> register({
-    required String username,
+    required String email,
     required String password,
     required String confirmPassword,
   }) async {
@@ -84,7 +84,7 @@ class AuthController extends ChangeNotifier {
 
     try {
       final result = await _authService.register(
-        username: username,
+        email: email,
         password: password,
         confirmPassword: confirmPassword,
       );
@@ -148,16 +148,23 @@ class AuthController extends ChangeNotifier {
   Future<bool> login({
     required String username,
     required String password,
+    String? fcmToken,
+    String? deviceId,
   }) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
 
     try {
-      final result = await _authService.login(username: username, password: password);
+      final result = await _authService.login(
+        username: username,
+        password: password,
+        fcmToken: fcmToken,
+        deviceId: deviceId,
+      );
       if (result['success'] == true) {
         _currentUser = await _authService.getProfile();
-        return _currentUser != null;
+        return true;
       } else {
         _errorMessage = result['message'];
         return false;
@@ -168,6 +175,31 @@ class AuthController extends ChangeNotifier {
     } finally {
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+  // Handle Google Sign-In
+  Future<bool> signInWithGoogle({
+    String? fcmToken,
+    String? deviceId,
+  }) async {
+    _errorMessage = null;
+
+    try {
+      final result = await _authService.loginWithGoogle(
+        fcmToken: fcmToken,
+        deviceId: deviceId,
+      );
+      if (result['success'] == true) {
+        _currentUser = await _authService.getProfile();
+        return true;
+      } else {
+        _errorMessage = result['message'];
+        return false;
+      }
+    } catch (e) {
+      _errorMessage = 'Google Sign-In failed: $e';
+      return false;
     }
   }
 
