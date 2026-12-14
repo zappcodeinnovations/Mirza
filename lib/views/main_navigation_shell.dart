@@ -46,36 +46,61 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: AppTheme.darkAccent, width: 1.5),
+          color: AppTheme.cardSurface,
+          border: const Border(
+            top: BorderSide(color: AppTheme.borderColor, width: 1),
           ),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x0A0F172A),
+              blurRadius: 16,
+              offset: Offset(0, -4),
+            ),
+          ],
         ),
-        child: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: (index) {
+        child: NavigationBar(
+          height: 68,
+          backgroundColor: AppTheme.cardSurface,
+          elevation: 0,
+          indicatorColor: AppTheme.softBlueBg,
+          selectedIndex: _currentIndex,
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          onDestinationSelected: (index) {
             setState(() {
               _currentIndex = index;
             });
           },
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(AppIcons.dashboard),
-              activeIcon: Icon(AppIcons.dashboardFilled, color: AppTheme.neonGreen),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(AppIcons.dashboard, color: AppTheme.textMuted),
+              selectedIcon: Icon(
+                AppIcons.dashboardFilled,
+                color: AppTheme.primaryBlue,
+              ),
               label: "Dashboard",
             ),
-            BottomNavigationBarItem(
-              icon: Icon(AppIcons.products),
-              activeIcon: Icon(AppIcons.productsFilled, color: AppTheme.neonGreen),
+            NavigationDestination(
+              icon: Icon(AppIcons.products, color: AppTheme.textMuted),
+              selectedIcon: Icon(
+                AppIcons.productsFilled,
+                color: AppTheme.primaryBlue,
+              ),
               label: "Products",
             ),
-            BottomNavigationBarItem(
-              icon: Icon(AppIcons.reports),
-              activeIcon: Icon(AppIcons.reportsFilled, color: AppTheme.neonGreen),
+            NavigationDestination(
+              icon: Icon(AppIcons.reports, color: AppTheme.textMuted),
+              selectedIcon: Icon(
+                AppIcons.reportsFilled,
+                color: AppTheme.primaryBlue,
+              ),
               label: "Reports",
             ),
-            BottomNavigationBarItem(
-              icon: Icon(AppIcons.profile),
-              activeIcon: Icon(AppIcons.profileFilled, color: AppTheme.neonGreen),
+            NavigationDestination(
+              icon: Icon(AppIcons.profile, color: AppTheme.textMuted),
+              selectedIcon: Icon(
+                AppIcons.profileFilled,
+                color: AppTheme.primaryBlue,
+              ),
               label: "Profile",
             ),
           ],

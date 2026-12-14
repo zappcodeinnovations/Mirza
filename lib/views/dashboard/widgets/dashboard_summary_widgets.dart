@@ -34,16 +34,21 @@ class DashboardKpiSection extends StatelessWidget {
       children: [
         Text(
           'Your Business Summary',
-          style: Theme.of(context).textTheme.headlineMedium,
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            fontSize: 21,
+            fontWeight: FontWeight.w800,
+            color: AppTheme.deepNavy,
+            letterSpacing: -0.4,
+          ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GridView.count(
           crossAxisCount: 2,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 14,
-          mainAxisSpacing: 14,
-          childAspectRatio: 1.25,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          childAspectRatio: 1.38,
           children: [
             _DashboardKpiCard(
               title: 'Total Items Sold',
@@ -116,23 +121,47 @@ class DashboardKpiSection extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        GestureDetector(
-          onTap: controller.toggleMoreKpis,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                controller.showMoreKpis ? 'Show Less' : 'Show More',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: AppTheme.neonGreen,
-                  fontWeight: FontWeight.w700,
+        Center(
+          child: Material(
+            color: AppTheme.softBlueBg,
+            borderRadius: BorderRadius.circular(24),
+            child: InkWell(
+              onTap: controller.toggleMoreKpis,
+              borderRadius: BorderRadius.circular(24),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 9,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: AppTheme.primaryBlue.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      controller.showMoreKpis ? 'Show Less' : 'Show More',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: AppTheme.primaryBlue,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(
+                      controller.showMoreKpis
+                          ? AppIcons.arrowUp
+                          : AppIcons.arrowDown,
+                      color: AppTheme.primaryBlue,
+                      size: 16,
+                    ),
+                  ],
                 ),
               ),
-              Icon(
-                controller.showMoreKpis ? AppIcons.arrowUp : AppIcons.arrowDown,
-                color: AppTheme.neonGreen,
-              ),
-            ],
+            ),
           ),
         ),
       ],
@@ -157,30 +186,77 @@ class DashboardInsightsSlider extends StatelessWidget {
     return CarouselSlider.builder(
       itemCount: insights.length,
       options: CarouselOptions(
-        height: 120,
+        height: 114,
         autoPlay: true,
         viewportFraction: 1,
-        enlargeCenterPage: true,
+        enlargeCenterPage: false,
       ),
       itemBuilder: (context, index, realIndex) {
         return Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
           decoration: BoxDecoration(
-            color: AppTheme.darkSurface,
+            gradient: const LinearGradient(
+              colors: [Color(0xFFEFF6FF), Color(0xFFF5F3FF)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.darkAccent),
+            border: Border.all(
+              color: AppTheme.primaryBlue.withValues(alpha: 0.18),
+            ),
+            boxShadow: AppTheme.cardShadow,
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(AppIcons.star, color: AppTheme.neonOrange),
-              const SizedBox(width: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.85),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: AppTheme.aiPurple.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.auto_awesome_rounded,
+                      color: AppTheme.aiPurple,
+                      size: 13,
+                    ),
+                    SizedBox(width: 4),
+                    Text(
+                      'AI INSIGHT',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.aiPurple,
+                        letterSpacing: 0.6,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
               Expanded(
-                child: Text(
-                  insights[index],
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: theme.colorScheme.onSurface,
-                    fontWeight: FontWeight.w500,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    insights[index],
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: AppTheme.deepNavy,
+                      fontWeight: FontWeight.w600,
+                      height: 1.35,
+                    ),
                   ),
                 ),
               ),
@@ -218,67 +294,120 @@ class DashboardTopProductsSection extends StatelessWidget {
       children: [
         Text(
           'Top 10 Products',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: AppTheme.neonGreen,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            color: AppTheme.deepNavy,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: products.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 14),
+          separatorBuilder: (_, __) => const SizedBox(height: 12),
           itemBuilder: (context, index) {
             final item = products[index];
 
             return Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: AppTheme.darkSurface,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: AppTheme.darkAccent),
-              ),
+              padding: const EdgeInsets.all(16),
+              decoration: AppTheme.cardDecoration(radius: 18),
               child: Row(
                 children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: index < 3
+                          ? AppTheme.softBlueBg
+                          : AppTheme.subtleSurface,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '#${index + 1}',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: index < 3
+                            ? AppTheme.primaryBlue
+                            : AppTheme.textSecondary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(item.skuName, style: theme.textTheme.titleLarge),
-                        const SizedBox(height: 4),
-                        Text(item.skuCode, style: theme.textTheme.bodyMedium),
-                        const SizedBox(height: 6),
                         Text(
-                          item.brand,
+                          item.skuName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.deepNavy,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          item.skuCode,
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: AppTheme.neonGreen,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                            color: AppTheme.textMuted,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppTheme.softBlueBg,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            item.brand,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: AppTheme.primaryBlue,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
+                  const SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        numberFormatter.format(item.units),
+                        '${numberFormatter.format(item.units)} units',
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.deepNavy,
                         ),
                       ),
+                      const SizedBox(height: 2),
                       Text(
                         currencyFormatter.format(item.revenue),
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: AppTheme.neonGreen,
+                          color: AppTheme.successGreen,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
                         ),
                       ),
+                      const SizedBox(height: 2),
                       Text(
-                        '${item.returnPct}%',
+                        '${item.returnPct}% ret',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: AppTheme.neonPink,
+                          color: AppTheme.errorRed,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 11.5,
                         ),
                       ),
                     ],
@@ -310,54 +439,54 @@ class _DashboardKpiCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: AppTheme.darkSurface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.darkAccent, width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: accentColor.withOpacity(0.04),
-            blurRadius: 10,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+      decoration: AppTheme.cardDecoration(radius: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Icon(icon, size: 18, color: accentColor),
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                alignment: Alignment.center,
+                child: Icon(icon, size: 17, color: accentColor),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 9),
               Expanded(
-                child: Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12,
-                    height: 1.2,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 1),
+                  child: Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppTheme.textSecondary,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 11.5,
+                      height: 1.25,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
               value,
               style: theme.textTheme.titleLarge?.copyWith(
+                fontSize: 19,
                 fontWeight: FontWeight.w800,
-                color: theme.colorScheme.onSurface,
+                color: AppTheme.deepNavy,
                 letterSpacing: -0.5,
               ),
             ),

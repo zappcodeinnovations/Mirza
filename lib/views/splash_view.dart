@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/auth_controller.dart';
-import '../core/api_client.dart';
 import '../core/app_theme.dart';
 import 'auth/login_view.dart';
 import 'main_navigation_shell.dart';
@@ -131,24 +130,26 @@ class _SplashViewState extends State<SplashView>
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Container(
-                            width: 108,
-                            height: 108,
+                            width: 116,
+                            height: 116,
+                            padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(30),
+                              color: Colors.white.withValues(alpha: 0.2),
                               border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.35),
+                                color: Colors.white.withValues(alpha: 0.4),
                                 width: 1.5,
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.16),
+                                  color: Colors.black.withValues(alpha: 0.18),
                                   blurRadius: 28,
                                   offset: const Offset(0, 12),
                                 ),
                               ],
                             ),
-                            child: ClipOval(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(26),
                               child: Image.asset(
                                 'assets/logo/demand_ai_logo.png',
                                 fit: BoxFit.cover,

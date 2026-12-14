@@ -85,14 +85,14 @@ class DashboardView extends StatelessWidget {
                   color: AppTheme.neonBlue,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(20.0),
+                    padding: const EdgeInsets.fromLTRB(18, 16, 18, 92),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         /// ACTIVE FILTERS
                         DashboardActiveFiltersRow(controller: controller),
 
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 16),
 
                         /// KPI SECTION
                         DashboardKpiSection(

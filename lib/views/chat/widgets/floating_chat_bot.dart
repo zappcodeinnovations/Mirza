@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 import 'package:mirzza/core/app_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../controllers/chat_controller.dart';
@@ -67,17 +68,33 @@ class _FloatingChatBotState extends State<FloatingChatBot> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 280),
             curve: Curves.easeOutCubic,
-            width: _isChatOpen ? MediaQuery.sizeOf(context).width - 32 : 60,
-            height: _isChatOpen ? MediaQuery.sizeOf(context).height * 0.60 : 60,
+            width: _isChatOpen ? MediaQuery.sizeOf(context).width - 32 : 68,
+            height: _isChatOpen ? MediaQuery.sizeOf(context).height * 0.60 : 68,
             decoration: BoxDecoration(
-              color: AppTheme.neonGreen,
-              borderRadius: BorderRadius.circular(_isChatOpen ? 28 : 36),
-              border: Border.all(color: AppTheme.neonBlue.withOpacity(0.3), width: 1.5),
+              gradient: _isChatOpen
+                  ? AppTheme.purpleBlueGradient
+                  : const LinearGradient(
+                      colors: [Color(0xFFFFFFFF), Color(0xFFEFF6FF)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+              borderRadius: BorderRadius.circular(_isChatOpen ? 28 : 34),
+              border: Border.all(
+                color: _isChatOpen
+                    ? Colors.white.withValues(alpha: 0.35)
+                    : AppTheme.primaryBlue.withValues(alpha: 0.25),
+                width: 1.8,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.neonBlue.withOpacity(0.15),
-                  blurRadius: 30,
-                  offset: const Offset(0, 10),
+                  color: AppTheme.primaryBlue.withValues(alpha: 0.22),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+                BoxShadow(
+                  color: AppTheme.aiPurple.withValues(alpha: 0.12),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
@@ -150,13 +167,21 @@ class _FloatingChatBotState extends State<FloatingChatBot> {
                     ),
                   )
                 : InkWell(
-                    borderRadius: BorderRadius.circular(36),
+                    borderRadius: BorderRadius.circular(34),
                     onTap: _toggleChat,
-                    child: const Center(
-                      child: Icon(
-                        AppIcons.robot,
-                        color: Colors.white,
-                        size: 34,
+                    child: Center(
+                      child: ClipOval(
+                        child: Lottie.asset(
+                          'assets/lottie/chatbot.json',
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const Icon(
+                            Icons.auto_awesome_rounded,
+                            color: AppTheme.primaryBlue,
+                            size: 30,
+                          ),
+                        ),
                       ),
                     ),
                   ),

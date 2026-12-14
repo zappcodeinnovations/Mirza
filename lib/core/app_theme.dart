@@ -76,6 +76,46 @@ class AppTheme {
     end: Alignment.bottomRight,
   );
 
+  static const LinearGradient authBackdropGradient = LinearGradient(
+    colors: [Color(0xFFEEF4FF), Color(0xFFF6F5FF), Color(0xFFFFFFFF)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    stops: [0.0, 0.45, 1.0],
+  );
+
+  /// ===================================================
+  /// ELEVATION & SURFACE HELPERS
+  /// ===================================================
+  static List<BoxShadow> get cardShadow => const [
+    BoxShadow(
+      color: Color(0x0A0F172A),
+      blurRadius: 16,
+      offset: Offset(0, 6),
+    ),
+  ];
+
+  static List<BoxShadow> get elevatedShadow => const [
+    BoxShadow(
+      color: Color(0x120F172A),
+      blurRadius: 24,
+      offset: Offset(0, 10),
+    ),
+  ];
+
+  static BoxDecoration cardDecoration({
+    double radius = 20,
+    Color? color,
+    Color? border,
+    List<BoxShadow>? boxShadow,
+  }) {
+    return BoxDecoration(
+      color: color ?? cardSurface,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: border ?? borderColor, width: 1),
+      boxShadow: boxShadow ?? cardShadow,
+    );
+  }
+
   /// ===================================================
   /// TEXT THEME
   /// ===================================================

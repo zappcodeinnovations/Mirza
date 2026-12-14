@@ -42,10 +42,10 @@ class DashboardDrawer extends StatelessWidget {
                       CircleAvatar(
                         radius: 42,
                         backgroundColor: Colors.white,
-                        child: Icon(
+                        child: const Icon(
                           AppIcons.person,
                           size: 42,
-                          color: AppTheme.darkBg,
+                          color: AppTheme.primaryBlue,
                         ),
                       ),
                       const SizedBox(height: 14),
