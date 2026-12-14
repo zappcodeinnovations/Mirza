@@ -468,8 +468,9 @@ class _LoginViewState extends State<LoginView> {
                     const SizedBox(height: 16),
 
                     // 9. Bottom Links: Forgot Password & Register Business
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         TextButton(
                           onPressed: () {
