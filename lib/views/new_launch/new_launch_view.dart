@@ -36,7 +36,7 @@ class _NewLaunchViewState extends State<NewLaunchView> {
     return Scaffold(
       backgroundColor: AppTheme.darkBg,
       appBar: AppBar(
-        title: const Text('New Launch'),
+        title: const Text('New Product Launches'),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [

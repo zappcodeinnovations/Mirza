@@ -119,7 +119,7 @@ class DashboardView extends StatelessWidget {
 
                         /// STYLE MIX
                         DashboardDonutChartSection(
-                          title: "Style Mix",
+                          title: "Best Selling Product Styles",
                           labels:
                               controller.dashboardData?.styleMix?.labels ?? [],
                           values:
@@ -130,7 +130,7 @@ class DashboardView extends StatelessWidget {
 
                         /// COLOR MIX
                         DashboardDonutChartSection(
-                          title: "Color Mix",
+                          title: "Popular Product Colors",
                           labels:
                               controller.dashboardData?.colorMix?.labels ?? [],
                           values:
@@ -141,7 +141,7 @@ class DashboardView extends StatelessWidget {
 
                         /// MATERIAL MIX
                         DashboardDonutChartSection(
-                          title: "Material Mix",
+                          title: "Sales by Material",
                           labels:
                               controller.dashboardData?.materialMix?.labels ??
                               [],

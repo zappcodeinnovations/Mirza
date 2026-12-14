@@ -165,7 +165,7 @@ class _CompetitorsViewState extends State<CompetitorsView> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Competitors',
+          'Market Competitors Tracked',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,

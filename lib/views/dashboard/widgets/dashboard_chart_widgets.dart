@@ -422,7 +422,7 @@ class _DashboardReturnAnalysisChartState extends State<DashboardReturnAnalysisCh
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Return Analysis',
+            'Why Customers Return Products',
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.bold,
               color: theme.colorScheme.onSurface,
@@ -548,7 +548,7 @@ class DashboardSeasonalChart extends StatelessWidget {
     }
 
     return _DashboardBarChartSection(
-      title: 'Seasonal Performance',
+      title: 'Best Sales Seasons',
       labels: chart.labels,
       values: chart.values,
       accentColor: AppTheme.neonBlue,
@@ -571,7 +571,7 @@ class DashboardCityWiseChart extends StatelessWidget {
     }
 
     return DashboardDonutChartSection(
-      title: 'City Wise Products',
+      title: 'Top Customer Cities',
       labels: chart.products,
       values: chart.values,
     );

@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../../controllers/reports_controller.dart';
 import '../../core/app_icons.dart';
 import '../../core/app_theme.dart';
-import '../../core/app_theme.dart';
 
 class ReportsView extends StatefulWidget {
   const ReportsView({super.key});
@@ -42,7 +41,7 @@ class _ReportsViewState extends State<ReportsView> with SingleTickerProviderStat
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Reports',
+          'Sales & Stock Reports',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,

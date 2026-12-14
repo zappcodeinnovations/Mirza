@@ -212,12 +212,12 @@ class _ProductAnalyticsViewState extends State<ProductAnalyticsView> {
       spacing: 16,
       runSpacing: 16,
       children: [
-        _buildKpiCard('Total Revenue', '₹${kpis.totalRevenue.toStringAsFixed(2)}'),
-        _buildKpiCard('Total Sold', '${kpis.totalSold}'),
-        _buildKpiCard('Total Returns', '${kpis.totalReturns}'),
-        _buildKpiCard('Avg Weekly Sales', '${kpis.avgWeeklySales.toStringAsFixed(1)}'),
-        _buildKpiCard('Num Weeks', '${kpis.numWeeks}'),
-        _buildKpiCard('Amount Lost', '₹${kpis.amountLost.toStringAsFixed(2)}', isNegative: true),
+        _buildKpiCard('Total Money Earned', '₹${kpis.totalRevenue.toStringAsFixed(2)}'),
+        _buildKpiCard('Total Items Sold', '${kpis.totalSold}'),
+        _buildKpiCard('Returned Items', '${kpis.totalReturns}'),
+        _buildKpiCard('Weekly Sales Speed', '${kpis.avgWeeklySales.toStringAsFixed(1)}'),
+        _buildKpiCard('Weeks Analyzed', '${kpis.numWeeks}'),
+        _buildKpiCard('Money Lost from Stockout', '₹${kpis.amountLost.toStringAsFixed(2)}', isNegative: true),
       ],
     );
   }

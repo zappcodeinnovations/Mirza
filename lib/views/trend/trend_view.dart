@@ -112,10 +112,10 @@ class _TrendViewState extends State<TrendView> {
           ),
           const SizedBox(width: 16),
           const Text(
-            "SEO Data Import",
+            "Market Demand & Price Trends",
             style: TextStyle(
               color: Color(0xFF223025),
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.w900,
             ),
           ),

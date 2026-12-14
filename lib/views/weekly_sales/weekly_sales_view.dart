@@ -177,9 +177,9 @@ class _WeeklySalesViewState extends State<WeeklySalesView> {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
-          _buildKpiCard(theme, 'Net Sale', currencyFormatter.format(kpis.netSale), Icons.monetization_on_outlined, AppTheme.neonBlue),
-          _buildKpiCard(theme, 'Total Return', currencyFormatter.format(kpis.totalReturn), Icons.assignment_return_outlined, AppTheme.neonPink),
-          _buildKpiCard(theme, 'Total Records', numberFormatter.format(kpis.totalRecords), Icons.receipt_long_outlined, AppTheme.neonPurple),
+          _buildKpiCard(theme, 'Successful Sales', currencyFormatter.format(kpis.netSale), Icons.monetization_on_outlined, AppTheme.neonBlue),
+          _buildKpiCard(theme, 'Returned Items Value', currencyFormatter.format(kpis.totalReturn), Icons.assignment_return_outlined, AppTheme.neonPink),
+          _buildKpiCard(theme, 'Weekly Records', numberFormatter.format(kpis.totalRecords), Icons.receipt_long_outlined, AppTheme.neonPurple),
         ],
       ),
     );

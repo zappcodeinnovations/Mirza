@@ -443,10 +443,10 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                             ),
                             _buildDetailTile('Status', product.status),
                             _buildDetailTile(
-                              'Retail Price',
+                              'Selling Price',
                               '₹${product.retailPrice}',
                             ),
-                            _buildDetailTile('Cost', '₹${product.cost}'),
+                            _buildDetailTile('Purchase Cost', '₹${product.cost}'),
                           ],
                         ),
                       ),
@@ -457,19 +457,19 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                         content: Column(
                           children: [
                             _buildDetailTile(
-                              'As On Date',
+                              'Stock Date',
                               _formatDate(product.stock.asOnDate),
                             ),
                             _buildDetailTile(
-                              'BU 3001',
+                              'Online Warehouse (3001)',
                               '${product.stock.bu3001}',
                             ),
                             _buildDetailTile(
-                              'BU 3004',
+                              'Main Warehouse (3004)',
                               '${product.stock.bu3004}',
                             ),
                             _buildDetailTile(
-                              'BU 3006',
+                              'Regional Store (3006)',
                               '${product.stock.bu3006}',
                             ),
                             _buildDetailTile(
@@ -486,19 +486,19 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                         content: Column(
                           children: [
                             _buildDetailTile(
-                              'Net Sale',
+                              'Successful Sales',
                               '${product.sales.netSale}',
                             ),
                             _buildDetailTile(
-                              'Total Revenue',
+                              'Total Sales Revenue',
                               '₹${product.sales.totalRevenue}',
                             ),
                             _buildDetailTile(
-                              'Total Return',
+                              'Returned Items',
                               '${product.sales.totalReturn}',
                             ),
                             _buildDetailTile(
-                              'Return Rate',
+                              'Product Return %',
                               '${product.sales.returnRate}%',
                             ),
                             if (product.sales.byPlatform.isNotEmpty) ...[

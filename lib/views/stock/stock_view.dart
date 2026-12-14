@@ -72,7 +72,7 @@ class _StockViewState extends State<StockView> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Stock Overview',
+          'Warehouse Inventory & Stock',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,

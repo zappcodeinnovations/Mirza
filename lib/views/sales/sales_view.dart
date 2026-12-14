@@ -180,12 +180,12 @@ class _SalesViewState extends State<SalesView> {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
-          _buildKpiCard(theme, 'Total Revenue', currencyFormatter.format(kpis.totalRevenue), Icons.analytics_outlined, AppTheme.neonGreen),
-          _buildKpiCard(theme, 'Total Orders', numberFormatter.format(kpis.totalOrders), Icons.shopping_bag_outlined, AppTheme.neonBlue),
-          _buildKpiCard(theme, 'Total Volume', numberFormatter.format(kpis.totalVolume), Icons.inventory_2_outlined, AppTheme.neonPurple),
-          _buildKpiCard(theme, 'Top SKU', kpis.topSku, Icons.star_border, AppTheme.neonPink),
-          _buildKpiCard(theme, 'Top Platform', kpis.topPlatform, Icons.storefront, Colors.amberAccent),
-          _buildKpiCard(theme, 'Top City', kpis.topCity, Icons.location_city, Colors.tealAccent),
+          _buildKpiCard(theme, 'Total Money Earned', currencyFormatter.format(kpis.totalRevenue), Icons.analytics_outlined, AppTheme.neonGreen),
+          _buildKpiCard(theme, 'Customer Orders', numberFormatter.format(kpis.totalOrders), Icons.shopping_bag_outlined, AppTheme.neonBlue),
+          _buildKpiCard(theme, 'Items Sold', numberFormatter.format(kpis.totalVolume), Icons.inventory_2_outlined, AppTheme.neonPurple),
+          _buildKpiCard(theme, 'Best Selling Item', kpis.topSku, Icons.star_border, AppTheme.neonPink),
+          _buildKpiCard(theme, 'Best Sales Channel', kpis.topPlatform, Icons.storefront, Colors.amberAccent),
+          _buildKpiCard(theme, 'Top Selling City', kpis.topCity, Icons.location_city, Colors.tealAccent),
         ],
       ),
     );

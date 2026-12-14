@@ -33,7 +33,7 @@ class DashboardKpiSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Sales Summary',
+          'Your Business Summary',
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const SizedBox(height: 16),
@@ -43,71 +43,71 @@ class DashboardKpiSection extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           crossAxisSpacing: 14,
           mainAxisSpacing: 14,
-          childAspectRatio: 1.4,
+          childAspectRatio: 1.25,
           children: [
             _DashboardKpiCard(
-              title: 'Gross Units',
+              title: 'Total Items Sold',
               value: numberFormatter.format(kpi.grossUnits),
               icon: AppIcons.bag,
               accentColor: AppTheme.neonOrange,
             ),
             _DashboardKpiCard(
-              title: 'Gross Revenue',
+              title: 'Total Sales Revenue',
               value: currencyFormatter.format(kpi.grossRevenue),
               icon: AppIcons.wallet,
               accentColor: AppTheme.neonGreen,
             ),
             _DashboardKpiCard(
-              title: 'ASP',
+              title: 'Avg Price Per Item',
               value: currencyFormatter.format(kpi.asp),
               icon: AppIcons.activity,
               accentColor: AppTheme.neonBlue,
             ),
             _DashboardKpiCard(
-              title: 'Return Rate',
+              title: 'Product Return %',
               value: '${kpi.returnRate.toStringAsFixed(1)}%',
               icon: AppIcons.refresh,
               accentColor: AppTheme.neonPink,
             ),
             if (controller.showMoreKpis) ...[
               _DashboardKpiCard(
-                title: 'Sell Through',
+                title: 'Stock Sold %',
                 value: '${kpi.sellThrough.toStringAsFixed(1)}%',
                 icon: AppIcons.activity,
                 accentColor: Colors.green,
               ),
               _DashboardKpiCard(
-                title: 'Weeks Cover',
-                value: '${kpi.weeksCover.toStringAsFixed(1)}',
+                title: 'Stock Days Left',
+                value: '${kpi.weeksCover.toStringAsFixed(1)} wks',
                 icon: AppIcons.time,
                 accentColor: Colors.orange,
               ),
               _DashboardKpiCard(
-                title: 'Net Units',
+                title: 'Successful Sales',
                 value: numberFormatter.format(kpi.netUnits),
                 icon: AppIcons.inventory,
                 accentColor: Colors.cyan,
               ),
               _DashboardKpiCard(
-                title: 'Active Products',
+                title: 'Items Available',
                 value: numberFormatter.format(kpi.activeProducts),
                 icon: AppIcons.category,
                 accentColor: Colors.purple,
               ),
               _DashboardKpiCard(
-                title: 'Competitors',
+                title: 'Market Competitors',
                 value: numberFormatter.format(kpi.competitors),
                 icon: AppIcons.users,
                 accentColor: Colors.red,
               ),
               _DashboardKpiCard(
-                title: 'Total Orders',
+                title: 'Customer Orders',
                 value: numberFormatter.format(kpi.totalOrders),
                 icon: AppIcons.document,
                 accentColor: Colors.teal,
               ),
               _DashboardKpiCard(
-                title: 'Net Returns',
+                title: 'Returned Items',
                 value: numberFormatter.format(kpi.netReturns),
                 icon: AppIcons.swap,
                 accentColor: Colors.amber,
@@ -327,28 +327,40 @@ class _DashboardKpiCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurface.withOpacity(0.7),
-                  fontWeight: FontWeight.w600,
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Icon(icon, size: 18, color: accentColor),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                    height: 1.2,
+                  ),
                 ),
               ),
-              Icon(icon, size: 20, color: accentColor),
             ],
           ),
-          const SizedBox(height: 14),
-          Text(
-            value,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: theme.colorScheme.onSurface,
-              letterSpacing: -0.5,
+          const SizedBox(height: 10),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: theme.colorScheme.onSurface,
+                letterSpacing: -0.5,
+              ),
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

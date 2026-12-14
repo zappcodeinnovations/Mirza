@@ -33,7 +33,7 @@ class _WeeklyReportViewState extends State<WeeklyReportView> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Weekly Report',
+          'Weekly Sales & Performance Report',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,
