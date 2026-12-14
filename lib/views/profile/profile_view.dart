@@ -195,9 +195,11 @@ class _ProfileViewState extends State<ProfileView> {
                             context,
                             icon: Icons.mail_outline_rounded,
                             keyLabel: 'Email Address / User ID',
-                            value: user!.userId
+                            value: user?.email.isNotEmpty == true
+                                ? user!.email
+                                : (user?.userId.isNotEmpty == true ? user!.userId : 'No email address'),
                           ),
-                          if (user.companyName.isNotEmpty) ...[
+                          if (user?.companyName.isNotEmpty == true) ...[
                             const SizedBox(height: 14),
                             Divider(color: colorScheme.outlineVariant, height: 1),
                             const SizedBox(height: 14),
@@ -205,10 +207,10 @@ class _ProfileViewState extends State<ProfileView> {
                               context,
                               icon: Icons.business_rounded,
                               keyLabel: 'Company Name',
-                              value: user.companyName,
+                              value: user!.companyName,
                             ),
                           ],
-                          if (user.mobileNumber.isNotEmpty) ...[
+                          if (user?.mobileNumber.isNotEmpty == true) ...[
                             const SizedBox(height: 14),
                             Divider(color: colorScheme.outlineVariant, height: 1),
                             const SizedBox(height: 14),
@@ -216,10 +218,10 @@ class _ProfileViewState extends State<ProfileView> {
                               context,
                               icon: Icons.phone_android_rounded,
                               keyLabel: 'Phone Number',
-                              value: user.mobileNumber,
+                              value: user!.mobileNumber,
                             ),
                           ],
-                          if (user.gender.isNotEmpty) ...[
+                          if (user?.gender.isNotEmpty == true) ...[
                             const SizedBox(height: 14),
                             Divider(color: colorScheme.outlineVariant, height: 1),
                             const SizedBox(height: 14),
@@ -227,7 +229,7 @@ class _ProfileViewState extends State<ProfileView> {
                               context,
                               icon: Icons.person_outline_rounded,
                               keyLabel: 'Gender',
-                              value: user.gender,
+                              value: user!.gender,
                             ),
                           ],
                         ],
@@ -238,7 +240,7 @@ class _ProfileViewState extends State<ProfileView> {
                     const SizedBox(height: 12),
                     _buildActionTile(
                       context,
-                      label: (user.firstName.isNotEmpty || user.mobileNumber.isNotEmpty || user.companyName.isNotEmpty)
+                      label: (user?.firstName.isNotEmpty == true || user?.mobileNumber.isNotEmpty == true || user?.companyName.isNotEmpty == true)
                           ? 'Edit Profile Details'
                           : 'Fill Profile Details',
                       icon: Icons.edit_note_rounded,

@@ -62,10 +62,7 @@ class _SplashViewState extends State<SplashView>
         context,
         listen: false,
       );
-      isLoggedIn = await authController.checkAuthStatus().timeout(
-        const Duration(seconds: 4),
-        onTimeout: () async => await ApiClient().isLoggedIn(),
-      );
+      isLoggedIn = await authController.checkAuthStatus();
     } catch (_) {
       isLoggedIn = false;
     }
