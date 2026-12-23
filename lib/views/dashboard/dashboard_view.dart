@@ -4,21 +4,62 @@ import 'package:mirzza/views/dashboard/widgets/dashboard_drawer.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../controllers/dashboard_controller.dart';
+import '../../controllers/data_import_controller.dart';
 import '../../core/app_icons.dart';
 import '../../core/app_theme.dart';
 import 'widgets/dashboard_chart_widgets.dart';
 import 'widgets/dashboard_filter_widgets.dart';
 import 'widgets/dashboard_summary_widgets.dart';
+import 'widgets/data_import_prompt_dialog.dart';
+import 'widgets/import_status_banner.dart';
 import '../chat/widgets/floating_chat_bot.dart';
 
 import 'package:lottie/lottie.dart';
 
-class DashboardView extends StatelessWidget {
+class DashboardView extends StatefulWidget {
   const DashboardView({super.key});
+
+  @override
+  State<DashboardView> createState() => _DashboardViewState();
+}
+
+class _DashboardViewState extends State<DashboardView> {
+  bool _popupCheckScheduled = false;
+
+  void _maybeCheckImportPopup(DashboardController dashboardCtrl) {
+    if (_popupCheckScheduled || dashboardCtrl.isLoading) return;
+    _popupCheckScheduled = true;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      DataImportController? importCtrl;
+      try {
+        importCtrl = context.read<DataImportController>();
+      } catch (_) {
+        return;
+      }
+
+      importCtrl.setOnJobCompleted(
+        () => dashboardCtrl.fetchMetrics(showLoadingIndicator: false),
+      );
+
+      final kpis = dashboardCtrl.dashboardData?.kpis;
+      final hasExistingData =
+          kpis != null && (kpis.grossUnits > 0 || kpis.totalOrders > 0);
+
+      final shouldShow = await importCtrl.checkShouldShowImportPopup(
+        hasExistingDashboardData: hasExistingData,
+      );
+      if (shouldShow && mounted) {
+        await showDataImportDialog(context, isFirstTimePrompt: true);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final controller = Provider.of<DashboardController>(context);
+    _maybeCheckImportPopup(controller);
     final theme = Theme.of(context);
     final currencyFormatter = NumberFormat.currency(
       symbol: '₹',
@@ -89,6 +130,9 @@ class DashboardView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        /// BACKGROUND IMPORT / SYNC BANNER
+                        const ImportStatusBanner(),
+
                         /// ACTIVE FILTERS
                         DashboardActiveFiltersRow(controller: controller),
 

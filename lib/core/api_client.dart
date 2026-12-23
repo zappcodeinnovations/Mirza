@@ -181,13 +181,22 @@ class ApiClient {
   }
 
   // Multipart POST request wrapper
-  Future<http.StreamedResponse> postMultipart(String endpoint, {required String fileField, required File file, bool requireAuth = true}) async {
+  Future<http.StreamedResponse> postMultipart(
+    String endpoint, {
+    required String fileField,
+    required File file,
+    Map<String, String>? fields,
+    bool requireAuth = true,
+  }) async {
     final url = Uri.parse('${ApiEndpoints.baseUrl}$endpoint');
     final request = http.MultipartRequest('POST', url);
     final headers = await _getHeaders(requireAuth: requireAuth);
     // MultipartRequest doesn't need Content-Type as application/json, so let's remove it if present
     headers.remove('Content-Type');
     request.headers.addAll(headers);
+    if (fields != null && fields.isNotEmpty) {
+      request.fields.addAll(fields);
+    }
     request.files.add(await http.MultipartFile.fromPath(fileField, file.path));
 
     try {
@@ -200,6 +209,9 @@ class ApiClient {
           final newHeaders = await _getHeaders(requireAuth: true);
           newHeaders.remove('Content-Type');
           newRequest.headers.addAll(newHeaders);
+          if (fields != null && fields.isNotEmpty) {
+            newRequest.fields.addAll(fields);
+          }
           newRequest.files.add(await http.MultipartFile.fromPath(fileField, file.path));
           response = await _client.send(newRequest);
         }

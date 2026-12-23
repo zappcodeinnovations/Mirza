@@ -14,6 +14,7 @@ import '../../competitors/competitors_view.dart';
 import '../../sales/sales_view.dart';
 import '../../stock/stock_view.dart';
 import '../../punch_order/punch_order_view.dart';
+import 'data_import_prompt_dialog.dart';
 import 'dashboard_drawer_item.dart';
 
 class DashboardDrawer extends StatelessWidget {
@@ -187,6 +188,15 @@ class DashboardDrawer extends StatelessWidget {
                   context,
                   MaterialPageRoute(builder: (_) => const StockView()),
                 );
+              },
+            ),
+
+            DashboardDrawerItem(
+              icon: Icons.cloud_upload_outlined,
+              title: "Data Import & Stores",
+              onTap: () {
+                Navigator.pop(context);
+                showDataImportDialog(context);
               },
             ),
 

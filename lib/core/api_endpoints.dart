@@ -91,4 +91,13 @@ class ApiEndpoints {
   static const String punchOrderDelete = "punch-order/delete/";
   static const String punchOrderOptions = "punch-order/options/";
   static const String punchOrderSearch = "punch-order/search/";
+
+  // Data Import & E-Commerce Integrations
+  static const String dataSourceStatus = "data-sources/status/";
+  static const String dataImportUpload = "data-import/upload/";
+  static String dataImportJobStatus(String jobId) => "data-import/status/$jobId/";
+  static const String integrationsPlatforms = "integrations/platforms/";
+  static String integrationConnect(String platform) => "integrations/$platform/connect/";
+  static String integrationSync(String platform) => "integrations/$platform/sync/";
+  static String integrationDisconnect(String platform) => "integrations/$platform/disconnect/";
 }

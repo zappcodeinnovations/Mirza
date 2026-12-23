@@ -5,6 +5,34 @@
 
 ---
 
+## 📅 DECEMBER 23, 2026 — COMPLETED WORK LOG
+
+### 📱 1. Home Page Data Import & E-Commerce Integrations (Flutter)
+- **Models & Service:** Created `lib/models/data_import_model.dart` (`DataSourceStatusModel`, `ImportJobModel`, `EcommercePlatformModel`) and `lib/services/data_import_service.dart`.
+- **API Endpoints & Multipart Support:** Added `data-sources/status/`, `data-import/upload/`, `data-import/status/<job_id>/`, `integrations/platforms/`, and `integrations/<platform>/(connect|sync|disconnect)/` to `lib/core/api_endpoints.dart`, plus optional form `fields` in `ApiClient.postMultipart`.
+- **Controller & Polling:** Created `lib/controllers/data_import_controller.dart` (registered in `lib/main.dart`) with 5-second background job polling (`queued` → `processing` → `completed`/`failed`) and automatic `DashboardController.fetchMetrics()` refresh on completion.
+- **UI & Home Popup:**
+  - Built `DataImportPromptDialog` (`lib/views/dashboard/widgets/data_import_prompt_dialog.dart`) with **Upload File** (`.csv`/`.xlsx`/`.xls` via `file_picker` v11) and **Connect Store** (Shopify, WooCommerce, Amazon Seller, Flipkart, Myntra) + 4–5 minute backend processing notice + **"Skip for now"**.
+  - Built `ImportStatusBanner` (`lib/views/dashboard/widgets/import_status_banner.dart`) on `DashboardView`.
+  - Wired conditional popup trigger in `lib/views/dashboard/dashboard_view.dart` (only shown if user has not provided their own data yet; no auth changes) and added **Data Import & Stores** in `DashboardDrawer`.
+- **Tests:** Added unit & widget tests in `test/unit/data_import_test.dart` and `test/widget/data_import_popup_test.dart`.
+
+### 🎨 2. App Branding & Launcher Icon
+- Saved full brand logo to `assets/logo/zappcode_ai_logo.png`.
+- Generated a sharp, opaque `1024x1024` RGB PNG icon (`assets/logo/zappcode_app_icon.png`, no transparency), updated `pubspec.yaml` `flutter_launcher_icons` config (`adaptive_icon_background: "#FFFFFF"`), and regenerated Android/iOS launcher icons.
+
+### 📄 3. API Base URL & Planning Documentation (`project_md_files/`)
+- Updated `ApiEndpoints.baseUrl` in `lib/core/api_endpoints.dart` to `https://mirza.zappcode.in/api/` (removed `/mobile/`).
+- Organized all project `.md` files into `project_md_files/`.
+- Created `HOME_DATA_IMPORT_AND_ECOMMERCE_PLAN.md`, `TOP_10_PRODUCT_6M_PERFORMANCE_FORECAST_PLAN.md`, `BACKEND_API_REQUIREMENTS.md`, and `AI_CHATBOT_API_AND_APP_PLAN.md`.
+
+### 📌 4. Next / Pending Tasks
+- [ ] **AI Chatbot UI Upgrade:** Update `ChatModel`, `ChatService`, `ChatController`, and `ChatView` to render structured KPIs, stock cards, mini `fl_chart` graphs, tables, and follow-up suggestion chips (`AI_CHATBOT_API_AND_APP_PLAN.md`).
+- [ ] **Top 10 Products (6M Performance & Forecast):** Add tap-to-open `TopProductPerformanceSheet` on `DashboardTopProductsSection` (`TOP_10_PRODUCT_6M_PERFORMANCE_FORECAST_PLAN.md`).
+- [ ] **Backend API Implementation:** Implement data import, Shopify/marketplace integrations, and `/api/chat/` in `D:\backend_nodejs\DemandAi\FlutterAppApi` (`BACKEND_API_REQUIREMENTS.md`).
+
+---
+
 ## 📅 DECEMBER 11, 2026 — COMPLETED WORK LOG
 
 ### 📱 1. Flutter Mobile App (`Mirza`)

@@ -1,127 +1,258 @@
-# Demand AI — Mobile Backend API Requirement Document
+# Backend API Requirements (Django / DRF — `FlutterAppApi`)
 
-**Target Backend:** `D:\backend_nodejs\DemandAi` (Django)  
-**Mobile Client:** Demand AI Flutter App (`com.zappkode.demandai`)  
-**Base Prefix:** `/api/`  
-**Purpose:** Expose JSON REST APIs with JWT authentication so the Demand AI Flutter mobile app (Android & iOS) can connect to the existing DemandAI platform.
+This document specifies the backend endpoints required by the Flutter mobile app (`Mirza / Demand AI`) for:
+1. **Home Page Data Import & Background Processing (~4–5 min async jobs)**
+2. **E-Commerce Platform Connections (Shopify, WooCommerce, Amazon, Flipkart, Myntra)**
+3. **Top 10 Product — 6-Month Performance & 6-Month Prediction** *(optional / Phase 2)*
 
----
-
-## 1. Current Gap Summary
-- Currently, `D:\backend_nodejs\DemandAi` serves **HTML template views** using browser session cookies and CSRF tokens (`login/`, `client-portal/`, etc.).
-- Only 3 AJAX `JsonResponse` endpoints exist (`client-portal/ask-demandai/`, `client-portal/profile/complete-setup/`, `admin-panel/ask-demandai/`).
-- **Requirement:** Add a **`/api/`** REST API layer using **Django REST Framework (DRF)** + **JWT (`SimpleJWT`)** that returns pure JSON without CSRF cookie requirements.
+> **Base URL:** `https://mirza.zappcode.in/api/`  
+> **Authentication:** All endpoints below require JWT Bearer auth (`IsActiveClientUser`), scoped to `client_org = request.user.client`.
 
 ---
 
-## 2. Authentication & Global Standards
-- **Auth Method:** Bearer JWT (`Authorization: Bearer <access_token>`)
-- **Token Lifecycle:** `POST /api/token/refresh/` to refresh expired access tokens
-- **Standard Error Format:**
-  ```json
-  {
-    "success": false,
-    "message": "Human-readable error message",
-    "errors": {}
+## 1. Data Import & Background Job Processing
+
+The Flutter app already calls these endpoints from `lib/services/data_import_service.dart` and `lib/controllers/data_import_controller.dart`.
+
+### 1.1 Check User Data Source Status
+- **Endpoint:** `GET data-sources/status/`
+- **Purpose:** Called on the Home screen (`DashboardView`) to decide whether to show the **"Import Your Data"** popup.
+  - If `has_imported_data == true` OR `connected_platforms` is non-empty, **no popup is shown**.
+  - If `active_job` is running, the app immediately resumes polling it and shows the progress banner.
+- **Response (`200 OK`):**
+```json
+{
+  "has_imported_data": false,
+  "connected_platforms": [
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "description": "Sync orders, SKUs & inventory in real time",
+      "auth_type": "oauth",
+      "status": "connected",
+      "store_name": "mystore.myshopify.com",
+      "last_synced_at": "2026-12-23T10:30:00Z"
+    }
+  ],
+  "active_job": {
+    "job_id": "job_98765",
+    "status": "processing",
+    "progress_pct": 45,
+    "processed_rows": 4500,
+    "total_rows": 10000,
+    "error_message": null,
+    "data_type": "sales"
   }
-  ```
-- **HTTPS:** Production server must support `https://` for Android/iOS store compliance.
+}
+```
+> Note: `active_job` can be `null` if no job is currently running.
 
 ---
 
-## 3. Required Backend Endpoints
-
-### A. Authentication & Account
-| Method | Endpoint | Purpose & Key Payload / Response |
-|---|---|---|
-| `POST` | `/api/login/` | Accepts `username`/`email` & `password`. Returns `tokens` (`access`, `refresh`), `user`, **`has_imported_data` (bool)**, and `industry`. |
-| `POST` | `/api/register/` | Registers a new user / business account and returns JWT tokens or verification status. |
-| `POST` | `/api/auth/google/` | *(If Google SSO is enabled)* Accepts Google `id_token`, verifies with Google, returns JWT tokens + `has_imported_data`. |
-| `POST` | `/api/token/refresh/` | Accepts `refresh` token, returns new `access` token. |
-| `POST` | `/api/logout/` | Blacklists refresh token / ends mobile session. |
-| `POST` | `/api/forgot-password/` | Sends password reset OTP/link to email. |
-| `POST` | `/api/verify-otp/` | Verifies OTP and returns temporary reset token. |
-| `POST` | `/api/reset-password/` | Resets password using verified token. |
-| `DELETE` | `/api/delete-account/` | Deletes/deactivates user account (App Store & Play Store requirement). |
-
----
-
-### B. Dual-Mode Home (Business Data vs. Trending Products)
-After login, the app operates in two modes based on `has_imported_data`:
-
-1. **If `has_imported_data == false` (New Businessman / No Data Yet):**
-   - User sees **Import Business Data** and **Explore Trending Products** on Home.
-2. **If `has_imported_data == true` (Existing Business):**
-   - User sees **their own imported business analytics** across the app.
-
-| Method | Endpoint | Purpose & Key Payload / Response |
-|---|---|---|
-| `GET` | `/api/dashboard/?range=30d` | Returns 2×2 KPIs (`total_revenue`, `total_sales`, `total_products`, `inventory_value` + growth %), `sales_chart` (`daily`/`weekly`/`monthly`), `ai_prediction_overview`, `product_insights` (`top_selling`, `high_demand`, `low_demand`), and `stock_alerts` (`low_stock_count`, `out_of_stock_count`, `items`). |
-| `GET` | `/api/trending-products/` | For new businessmen. Supports `?industry=&category=&region=&search=`. Returns trending products with `name`, `category`, `avg_price`, `demand_growth_pct`, `demand_score`, and `image_url`. |
-| `GET` | `/api/trending-products/<id>/` | Returns detailed demand trend chart data and AI market insight for a trending product. |
+### 1.2 Upload Sales / Product / Stock File (Async)
+- **Endpoint:** `POST data-import/upload/`
+- **Content-Type:** `multipart/form-data`
+- **Form Fields:**
+  - `file`: `.csv`, `.xlsx`, or `.xls` file
+  - `data_type`: `"sales"` | `"products"` | `"stock"`
+- **Backend Behavior:**
+  - Validate file extension and headers.
+  - Save file temporarily and dispatch an **asynchronous background task** (Celery / RQ / `threading` worker) to parse with `pandas` / `openpyxl` and insert/upsert into `admin_app.models` (`SalesData`, `Product`, `StockData`) for `client_org = request.user.client`.
+  - **Do not block the HTTP request** for the 4–5 minute processing time — return `202 Accepted` immediately with a `job_id`.
+- **Response (`202 Accepted`):**
+```json
+{
+  "success": true,
+  "job_id": "job_98765",
+  "status": "queued",
+  "data_type": "sales",
+  "message": "Data uploaded! Processing in backend."
+}
+```
+- **Error Response (`400 Bad Request`):**
+```json
+{
+  "success": false,
+  "message": "Invalid CSV format: missing required column 'sku_code'."
+}
+```
 
 ---
 
-### C. Business Data Import (CSV / Excel)
-| Method | Endpoint | Purpose & Key Payload / Response |
-|---|---|---|
-| `GET` | `/api/import/template/` | Downloads sample CSV/Excel template matching required columns. |
-| `POST` | `/api/import/upload/` | Accepts multipart `file` (`.csv` / `.xlsx`). Validates & imports products/sales/stock for the user, flips **`has_imported_data = true`**, and returns `{ imported_rows, failed_rows, errors }`. |
+### 1.3 Poll Background Job Status
+- **Endpoint:** `GET data-import/status/<job_id>/`
+- **Purpose:** Polled by the Flutter app every **5 seconds** while `status` is `"queued"` or `"processing"`.
+- **Valid `status` values:** `"queued"`, `"processing"`, `"completed"`, `"failed"`
+- **Response (`200 OK`):**
+```json
+{
+  "job_id": "job_98765",
+  "status": "processing",
+  "progress_pct": 60,
+  "processed_rows": 6000,
+  "total_rows": 10000,
+  "error_message": null,
+  "data_type": "sales"
+}
+```
+- When `status` becomes `"completed"`, the app stops polling and automatically refreshes `GET dashboard/data/`.
 
 ---
 
-### D. Products Management
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/products/` | List/search products with filter `?demand=all\|high\|low&category=`. |
-| `POST` | `/api/products/` | Create a new product (name, SKU, category, cost price, selling price, initial stock, low-stock threshold, optional image). |
-| `GET` | `/api/products/<sku>/` | Product details + mini demand sparkline series. |
-| `PUT` | `/api/products/<sku>/` | Update product details. |
-| `DELETE` | `/api/products/<sku>/` | Delete/archive a product. |
-| `GET` | `/api/products/<sku>/analytics/` | Product-level historical vs. predicted demand, demand score, and growth/decline drivers. |
+## 2. E-Commerce Platform Integrations (Shopify & Others)
+
+### 2.1 List Available & Connected Platforms
+- **Endpoint:** `GET integrations/platforms/`
+- **Response (`200 OK`):**
+```json
+{
+  "platforms": [
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "description": "Sync orders, SKUs & inventory in real time",
+      "auth_type": "oauth",
+      "status": "disconnected",
+      "store_name": null,
+      "last_synced_at": null
+    },
+    {
+      "id": "woocommerce",
+      "name": "WooCommerce",
+      "description": "Connect your WordPress WooCommerce store",
+      "auth_type": "api_key",
+      "status": "disconnected",
+      "store_name": null,
+      "last_synced_at": null
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon Seller",
+      "description": "Track Amazon marketplace sales & returns",
+      "auth_type": "oauth",
+      "status": "disconnected",
+      "store_name": null,
+      "last_synced_at": null
+    },
+    {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "description": "Import Flipkart seller orders & stock",
+      "auth_type": "api_key",
+      "status": "disconnected",
+      "store_name": null,
+      "last_synced_at": null
+    },
+    {
+      "id": "myntra",
+      "name": "Myntra",
+      "description": "Sync Myntra fashion sales & returns",
+      "auth_type": "api_key",
+      "status": "disconnected",
+      "store_name": null,
+      "last_synced_at": null
+    }
+  ]
+}
+```
 
 ---
 
-### E. Sales Management
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/sales/` | List sales transactions with date range & search filters + summary totals. |
-| `POST` | `/api/sales/` | Record a new sale (product, qty, unit price, date, channel) and auto-deduct stock. |
-| `GET` | `/api/sales/<id>/` | Sale/invoice details with itemized lines. |
-| `DELETE` | `/api/sales/<id>/` | Delete/void a sale record. |
+### 2.2 Connect a Platform
+- **Endpoint:** `POST integrations/<platform>/connect/`
+- **Request Body (`application/json`):**
+  - For **Shopify**:
+    ```json
+    {
+      "store_domain": "mystore.myshopify.com",
+      "api_token": "shpat_optional_custom_app_token"
+    }
+    ```
+  - For **Other Platforms** (`woocommerce`, `amazon`, `flipkart`, `myntra`):
+    ```json
+    {
+      "store_name": "My Store",
+      "api_token": "consumer_key_or_api_secret"
+    }
+    ```
+- **Backend Behavior:**
+  - **Option A — Token / Custom App Flow (`api_token` provided):**
+    - Verify credentials against the platform API (e.g. Shopify `GET https://{store_domain}/admin/api/2024-10/shop.json` with `X-Shopify-Access-Token`).
+    - Encrypt and save credentials in DB (`StoreConnection` model linked to `client_org`).
+    - Enqueue an initial historical sync job (`job_id`) and return `202`:
+    ```json
+    {
+      "success": true,
+      "message": "Shopify connected! Syncing sales in background.",
+      "job_id": "job_shopify_001",
+      "status": "queued"
+    }
+    ```
+  - **Option B — Browser OAuth Flow (`api_token` omitted):**
+    - Build the platform OAuth authorize URL and return `auth_url`:
+    ```json
+    {
+      "success": true,
+      "message": "Complete authorization in browser.",
+      "auth_url": "https://mystore.myshopify.com/admin/oauth/authorize?client_id=..."
+    }
+    ```
+    - Implement `GET integrations/shopify/callback/` to exchange `code` for a permanent `access_token`, save it, and start the initial sync job.
 
 ---
 
-### F. AI Demand Predictions, Seasonal Analysis & Recommendations
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/predictions/?horizon=30d&category=` | Returns actual vs. predicted chart series (`7d`, `30d`, `90d`), predicted revenue, confidence %, and product-level forecast list. |
-| `POST` | `/api/predictions/run/` | Triggers a fresh forecast run for the user's latest data. |
-| `GET` | `/api/seasonal-analysis/?year=&quarter=` | Multi-season comparison chart, peak/off-season products, and festival/holiday spikes. |
-| `GET` | `/api/recommendations/?priority=all\|restock\|pricing\|clearance` | Actionable AI recommendations list with expected impact. |
-| `POST` | `/api/recommendations/<id>/action/` | Body `{ "action": "apply" \| "dismiss" }` to mark recommendation handled. |
-| `POST` | `/api/ask-demandai/` | JWT-authenticated mobile version of existing `client-portal/ask-demandai/` chat endpoint. |
+### 2.3 Trigger Manual Sync
+- **Endpoint:** `POST integrations/<platform>/sync/`
+- **Backend Behavior:** Enqueues a background sync job to fetch latest orders, SKUs, returns, and stock from the connected store.
+- **Response (`202 Accepted`):**
+```json
+{
+  "success": true,
+  "message": "Sync started in background.",
+  "job_id": "job_sync_002",
+  "status": "queued"
+}
+```
 
 ---
 
-### G. Inventory & Stock Management
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/inventory/?status=all\|in_stock\|low_stock\|out_of_stock&search=` | Inventory list with current stock, reorder point, stock %, and status. |
-| `GET` | `/api/inventory/<id>/` | Stock details, AI-suggested reorder quantity, and adjustment history. |
-| `PATCH` | `/api/inventory/<id>/adjust/` | Add/reduce stock (`delta`, `reason`) and log history. |
+### 2.4 Disconnect a Platform
+- **Endpoint:** `DELETE integrations/<platform>/disconnect/`
+- **Backend Behavior:** Removes/revokes stored tokens and sets status to `"disconnected"`.
+- **Response (`200 OK`):**
+```json
+{
+  "success": true,
+  "message": "Store disconnected."
+}
+```
 
 ---
 
-### H. Reports, Notifications, Profile, Settings & Subscription
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/reports/?type=sales\|inventory\|ai_accuracy&range=` | Report KPIs, chart data, and table rows. |
-| `GET` | `/api/reports/export/?format=pdf\|csv` | Returns downloadable PDF/CSV report. |
-| `GET` | `/api/notifications/?type=all\|stock\|ai` | Grouped notifications with `is_read` and deep-link target (`screen`, `entity_id`). |
-| `POST` | `/api/notifications/read/` | Marks one or all notifications as read. |
-| `GET/PUT` | `/api/profile/` | Fetch / update user profile (`name`, `email`, `phone`, `avatar`). |
-| `GET/PUT` | `/api/business-profile/` | Fetch / update business profile (`business_name`, `industry`, `address`, `gst`, `currency`, `logo`). |
-| `POST` | `/api/change-password/` | Change password for authenticated user. |
-| `GET/PUT` | `/api/settings/` | Notification toggles, language, and currency preferences. |
-| `GET` | `/api/subscription/` | Current plan (`Free` / `Pro AI`), limits, and available plans. |
+### 2.5 Ongoing Sales Tracking (Webhooks & Cron)
+- **Shopify Webhooks:** Register `orders/create`, `orders/updated`, `refunds/create`, and `inventory_levels/update` pointing to `POST /api/integrations/shopify/webhook/` (verify `X-Shopify-Hmac-Sha256` signature) to upsert into `SalesData` / `StockData` in real time.
+- **Scheduled Backup Sync:** Run a periodic cron/Celery beat task (every 1–6 hours) for all active `StoreConnection` records.
+
+---
+
+## 3. Suggested Django Models (`admin_app` or `FlutterAppApi`)
+
+1. **`DataImportJob`**:
+   - `job_id` (UUID/CharField, primary/unique)
+   - `client_org` (ForeignKey to Client)
+   - `created_by` (ForeignKey to User)
+   - `data_type` (`sales` | `products` | `stock` | `platform_sync`)
+   - `status` (`queued` | `processing` | `completed` | `failed`)
+   - `progress_pct` (IntegerField, 0–100)
+   - `processed_rows` (IntegerField)
+   - `total_rows` (IntegerField)
+   - `error_message` (TextField, nullable)
+   - `created_at`, `updated_at`
+2. **`StoreConnection`**:
+   - `client_org` (ForeignKey to Client)
+   - `platform` (`shopify` | `woocommerce` | `amazon` | `flipkart` | `myntra`)
+   - `store_name` (CharField)
+   - `encrypted_token` (TextField)
+   - `status` (`connected` | `syncing` | `disconnected`)
+   - `last_synced_at` (DateTimeField, nullable)
+   - `unique_together = ('client_org', 'platform')`

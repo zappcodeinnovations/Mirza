@@ -16,6 +16,7 @@ import 'controllers/weekly_sales_controller.dart';
 import 'controllers/product_analytics_controller.dart';
 import 'controllers/global_search_controller.dart';
 import 'controllers/punch_order_controller.dart';
+import 'controllers/data_import_controller.dart';
 import 'views/splash_view.dart';
 
 import 'dart:io';
@@ -50,6 +51,7 @@ void main() {
         ChangeNotifierProvider(create: (_) => ProductAnalyticsController()),
         ChangeNotifierProvider(create: (_) => GlobalSearchController()),
         ChangeNotifierProvider(create: (_) => PunchOrderController()),
+        ChangeNotifierProvider(create: (_) => DataImportController()),
       ],
       child: const MyApp(),
     ),
