@@ -3,13 +3,24 @@ import '../models/chat_model.dart';
 import '../services/chat_service.dart';
 
 class ChatController extends ChangeNotifier {
-  final ChatService _chatService = ChatService();
+  final ChatService _chatService;
+
+  ChatController([ChatService? chatService])
+      : _chatService = chatService ?? ChatService();
+
+  static const List<String> defaultSuggestions = [
+    'Show top 10 products',
+    'Which SKUs are low on stock?',
+    'Summarize last 30 days returns',
+  ];
 
   final List<ChatMessage> _messages = [
     ChatMessage(
-      text: "Hello! I'm your Demand AI Assistant. 🤖\n\nAsk me about SKU stock status (e.g., 'What is the stock of MK070338_05?'), returns KPI, sales forecasts, or competitive analysis!",
+      text:
+          "Hello! I'm your Demand AI Assistant.\n\nAsk me about SKU stock status, 6-month sales performance, return rates, or demand forecasts.",
       isUser: false,
       timestamp: DateTime.now(),
+      suggestions: defaultSuggestions,
     ),
   ];
 
@@ -18,63 +29,80 @@ class ChatController extends ChangeNotifier {
   List<ChatMessage> get messages => _messages;
   bool get isTyping => _isTyping;
 
-  // Send message to the assistant
-  Future<void> sendMessage(String text) async {
-    if (text.trim().isEmpty) return;
+  Future<void> sendMessage(String text, {String contextInfo = ''}) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty || _isTyping) return;
 
-    // Add user message
-    _messages.add(ChatMessage(
-      text: text,
-      isUser: true,
-      timestamp: DateTime.now(),
-    ));
+    _messages.add(
+      ChatMessage(
+        text: trimmed,
+        isUser: true,
+        timestamp: DateTime.now(),
+      ),
+    );
     _isTyping = true;
     notifyListeners();
 
     try {
-      // Build conversation history format for API
       final history = _messages
-          .where((m) => m.stockCard == null) // exclude cards from history
-          .map((m) => {
-                'role': m.isUser ? 'user' : 'assistant',
-                'content': m.text,
-              })
+          .where((m) => m.stockCard == null && !m.isError)
+          .map(
+            (m) => {
+              'role': m.isUser ? 'user' : 'assistant',
+              'content': m.text,
+            },
+          )
           .toList();
 
       final reply = await _chatService.askChatbot(
-        question: text,
+        question: trimmed,
+        context: contextInfo,
         history: history,
       );
 
-      // Check if bot reply contains a customized SKU stock card
-      final cardData = StockCardData.parse(reply);
-
-      _messages.add(ChatMessage(
-        text: reply,
-        isUser: false,
-        timestamp: DateTime.now(),
-        stockCard: cardData,
-      ));
-    } catch (e) {
-      _messages.add(ChatMessage(
-        text: "I'm sorry, I encountered an issue. Please try checking your internet connection.",
-        isUser: false,
-        timestamp: DateTime.now(),
-      ));
+      _messages.add(
+        ChatMessage(
+          text: reply.answer.isNotEmpty
+              ? reply.answer
+              : 'Here is what I found for "$trimmed":',
+          isUser: false,
+          timestamp: DateTime.now(),
+          stockCard: reply.stockCard,
+          kpis: reply.kpis,
+          chart: reply.chart,
+          table: reply.table,
+          suggestions: reply.suggestions,
+          isError: reply.isError,
+          retryQuestion: reply.isError ? trimmed : null,
+        ),
+      );
+    } catch (_) {
+      _messages.add(
+        ChatMessage(
+          text:
+              "I'm sorry, I encountered an issue. Please check your internet connection.",
+          isUser: false,
+          timestamp: DateTime.now(),
+          isError: true,
+          retryQuestion: trimmed,
+        ),
+      );
     } finally {
       _isTyping = false;
       notifyListeners();
     }
   }
 
-  // Clear chat conversation logs
   void clearChat() {
     _messages.clear();
-    _messages.add(ChatMessage(
-      text: "Chat history cleared. How can I assist you with Demand AI today?",
-      isUser: false,
-      timestamp: DateTime.now(),
-    ));
+    _messages.add(
+      ChatMessage(
+        text: 'Chat history cleared. How can I assist you with Demand AI today?',
+        isUser: false,
+        timestamp: DateTime.now(),
+        suggestions: defaultSuggestions,
+      ),
+    );
     notifyListeners();
   }
 }

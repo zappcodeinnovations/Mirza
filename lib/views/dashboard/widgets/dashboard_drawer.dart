@@ -17,8 +17,21 @@ import '../../punch_order/punch_order_view.dart';
 import 'data_import_prompt_dialog.dart';
 import 'dashboard_drawer_item.dart';
 
-class DashboardDrawer extends StatelessWidget {
+class DashboardDrawer extends StatefulWidget {
   const DashboardDrawer({super.key});
+
+  @override
+  State<DashboardDrawer> createState() => _DashboardDrawerState();
+}
+
+class _DashboardDrawerState extends State<DashboardDrawer> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,8 +84,11 @@ class DashboardDrawer extends StatelessWidget {
 
             Expanded(
               child: Scrollbar(
+                controller: _scrollController,
                 thumbVisibility: true,
                 child: SingleChildScrollView(
+                  controller: _scrollController,
+                  primary: false,
                   child: Column(
                     children: [
                       const SizedBox(height: 20),
