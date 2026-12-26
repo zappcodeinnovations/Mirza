@@ -81,8 +81,9 @@ class ApiEndpoints {
   static const String weeklySales = "weekly-sales/";
   static const String weeklySalesFilters = "weekly-sales/filters/";
 
-  // Product Analytics
+  // Product Analytics & 6M Forecast
   static String productAnalytics(String sku) => "products/$sku/analytics/";
+  static String productForecast6M(String sku) => "products/$sku/forecast-6m/";
 
   // Punch Order
   static const String punchOrderCreate = "punch-order/create/";

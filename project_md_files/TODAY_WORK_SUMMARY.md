@@ -28,7 +28,7 @@
 
 ### 📌 4. Next / Pending Tasks
 - [x] **AI Chatbot UI Upgrade:** Updated `ChatModel`, `ChatService`, `ChatController`, `ChatView`, `FloatingChatBot`, and added `ChatMessageBubble` to render structured KPIs, stock cards, mini `fl_chart` graphs, tables, retry button, and follow-up suggestion chips (`AI_CHATBOT_API_AND_APP_PLAN.md`).
-- [ ] **Top 10 Products (6M Performance & Forecast):** Add tap-to-open `TopProductPerformanceSheet` on `DashboardTopProductsSection` (`TOP_10_PRODUCT_6M_PERFORMANCE_FORECAST_PLAN.md`).
+- [x] **Top 10 Products (6M Performance & Forecast):** Created `ProductSixMonthReport` (with API + fallback dummy data), `ProductAnalyticsService.getSixMonthPerformanceAndForecast`, `DashboardController.getProductSixMonthReport` cache, `TopProductPerformanceView` full screen, and wired tap navigation in `DashboardTopProductsSection` (`TOP_10_PRODUCT_6M_PERFORMANCE_FORECAST_PLAN.md`).
 - [ ] **Backend API Implementation:** Implement data import, Shopify/marketplace integrations, and `/api/chat/` in `D:\backend_nodejs\DemandAi\FlutterAppApi` (`BACKEND_API_REQUIREMENTS.md`).
 
 ---

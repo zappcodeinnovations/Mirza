@@ -1,7 +1,9 @@
 import 'dart:convert';
 import '../core/api_client.dart';
 import '../core/api_endpoints.dart';
+import '../models/dashboard_model.dart';
 import '../models/product_analytics_model.dart';
+import '../models/product_performance_forecast_model.dart';
 
 class ProductAnalyticsService {
   final ApiClient _apiClient;
@@ -39,5 +41,26 @@ class ProductAnalyticsService {
       print('Fetch product analytics exception: $e');
       return null;
     }
+  }
+
+  Future<ProductSixMonthReport> getSixMonthPerformanceAndForecast(
+    DashboardTopProductModel product,
+  ) async {
+    try {
+      final response = await _apiClient.get(
+        ApiEndpoints.productForecast6M(product.skuCode),
+        requireAuth: true,
+      );
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data is Map<String, dynamic> && data['success'] == true) {
+          return ProductSixMonthReport.fromJson(
+            data,
+            fallbackProduct: product,
+          );
+        }
+      }
+    } catch (_) {}
+    return ProductSixMonthReport.fallback(product);
   }
 }

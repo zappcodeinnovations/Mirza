@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import '../core/api_client.dart';
 import '../models/dashboard_model.dart';
+import '../models/product_performance_forecast_model.dart';
 import '../services/dashboard_service.dart';
+import '../services/product_analytics_service.dart';
 
 class DashboardController extends ChangeNotifier {
   final DashboardService _dashboardService = DashboardService();
+  final ProductAnalyticsService _productAnalyticsService =
+      ProductAnalyticsService(ApiClient());
+  final Map<String, ProductSixMonthReport> _productSixMonthCache = {};
 
   /// now holds the full API response
   DashboardResponseModel? _dashboardData;
@@ -210,5 +216,20 @@ class DashboardController extends ChangeNotifier {
         filters.cities.isEmpty &&
         filters.seasons.isEmpty &&
         filters.dateRanges.isEmpty;
+  }
+
+  Future<ProductSixMonthReport> getProductSixMonthReport(
+    DashboardTopProductModel product, {
+    bool forceRefresh = false,
+  }) async {
+    if (!forceRefresh && _productSixMonthCache.containsKey(product.skuCode)) {
+      return _productSixMonthCache[product.skuCode]!;
+    }
+    final report =
+        await _productAnalyticsService.getSixMonthPerformanceAndForecast(
+          product,
+        );
+    _productSixMonthCache[product.skuCode] = report;
+    return report;
   }
 }

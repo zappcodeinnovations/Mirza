@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../controllers/dashboard_controller.dart';
 import '../../../core/app_icons.dart';
 import '../../../core/app_theme.dart';
+import '../../products/top_product_performance_view.dart';
 
 class DashboardKpiSection extends StatelessWidget {
   const DashboardKpiSection({
@@ -309,10 +310,25 @@ class DashboardTopProductsSection extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = products[index];
 
-            return Container(
-              padding: const EdgeInsets.all(16),
-              decoration: AppTheme.cardDecoration(radius: 18),
-              child: Row(
+            return Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => TopProductPerformanceView(
+                        product: item,
+                        rank: index + 1,
+                      ),
+                    ),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: AppTheme.cardDecoration(radius: 18),
+                  child: Row(
                 children: [
                   Container(
                     width: 34,
@@ -412,7 +428,15 @@ class DashboardTopProductsSection extends StatelessWidget {
                       ),
                     ],
                   ),
+                  const SizedBox(width: 6),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppTheme.textMuted,
+                    size: 20,
+                  ),
                 ],
+              ),
+                ),
               ),
             );
           },

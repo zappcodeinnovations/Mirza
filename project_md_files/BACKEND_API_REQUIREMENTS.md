@@ -256,3 +256,73 @@ The Flutter app already calls these endpoints from `lib/services/data_import_ser
    - `status` (`connected` | `syncing` | `disconnected`)
    - `last_synced_at` (DateTimeField, nullable)
    - `unique_together = ('client_org', 'platform')`
+
+---
+
+## 4. Top 10 Product — 6-Month Performance & 6-Month Future Prediction
+
+The Flutter app already calls this endpoint from `lib/services/product_analytics_service.dart` (`getSixMonthPerformanceAndForecast`) and parses it in `lib/models/product_performance_forecast_model.dart` (`ProductSixMonthReport.fromJson`). **Match these exact keys so zero app-side changes are needed.**
+
+### 4.1 Get Product 6-Month Performance & Forecast
+- **Endpoint:** `GET products/<sku_code>/forecast-6m/`
+- **Full URL:** `GET https://mirza.zappcode.in/api/products/<sku_code>/forecast-6m/`
+- **Headers:**
+  - `Authorization: Bearer <access_token>`
+  - `Accept: application/json`
+- **Request Body:** None (`GET` request)
+- **Important:** The Flutter app checks `statusCode == 200` **and** `data["success"] == true`.
+
+#### Full Response (`200 OK`)
+```json
+{
+  "success": true,
+  "sku_code": "MK070338_05",
+  "sku_name": "Mirza Classic Leather Loafer",
+  "brand": "Mirza",
+  "colour": "Black",
+  "last_6_months": [
+    { "label": "Jul 2026", "year": 2026, "month": 7, "units": 105, "revenue": 126000.0, "returns": 5, "return_rate": 4.8 },
+    { "label": "Aug 2026", "year": 2026, "month": 8, "units": 112, "revenue": 134400.0, "returns": 5, "return_rate": 4.5 },
+    { "label": "Sep 2026", "year": 2026, "month": 9, "units": 118, "revenue": 141600.0, "returns": 6, "return_rate": 5.1 },
+    { "label": "Oct 2026", "year": 2026, "month": 10, "units": 125, "revenue": 150000.0, "returns": 5, "return_rate": 4.0 },
+    { "label": "Nov 2026", "year": 2026, "month": 11, "units": 130, "revenue": 156000.0, "returns": 6, "return_rate": 4.6 },
+    { "label": "Dec 2026", "year": 2026, "month": 12, "units": 136, "revenue": 163200.0, "returns": 6, "return_rate": 4.4 }
+  ],
+  "next_6_months_prediction": [
+    { "label": "Jan 2027", "year": 2027, "month": 1, "predicted_units": 140, "predicted_revenue": 168000.0, "confidence_low": 126, "confidence_high": 154 },
+    { "label": "Feb 2027", "year": 2027, "month": 2, "predicted_units": 144, "predicted_revenue": 172800.0, "confidence_low": 130, "confidence_high": 158 },
+    { "label": "Mar 2027", "year": 2027, "month": 3, "predicted_units": 148, "predicted_revenue": 177600.0, "confidence_low": 133, "confidence_high": 163 },
+    { "label": "Apr 2027", "year": 2027, "month": 4, "predicted_units": 146, "predicted_revenue": 175200.0, "confidence_low": 131, "confidence_high": 161 },
+    { "label": "May 2027", "year": 2027, "month": 5, "predicted_units": 152, "predicted_revenue": 182400.0, "confidence_low": 137, "confidence_high": 167 },
+    { "label": "Jun 2027", "year": 2027, "month": 6, "predicted_units": 158, "predicted_revenue": 189600.0, "confidence_low": 142, "confidence_high": 174 }
+  ],
+  "summary": {
+    "last_6m_units": 726,
+    "last_6m_revenue": 871200.0,
+    "next_6m_predicted_units": 888,
+    "next_6m_predicted_revenue": 1065600.0,
+    "growth_pct": 22.3,
+    "current_stock": 420,
+    "weeks_of_cover": 6.5,
+    "reorder_week": "2027-02-15"
+  }
+}
+```
+
+#### Field Reference
+| Key | Type | Notes |
+|---|---|---|
+| `success` | `bool` | Must be `true` for the app to accept the response |
+| `last_6_months[].label` | `string` | Format `"MMM yyyy"` (e.g. `"Jul 2026"`) — app splits on space for chart X-axis |
+| `last_6_months[].units` | `int` | Units sold in that month |
+| `last_6_months[].revenue` | `float` | Revenue in `₹` for that month |
+| `last_6_months[].returns` | `int` | Returned units |
+| `last_6_months[].return_rate` | `float` | Return percentage (e.g. `4.8`) |
+| `next_6_months_prediction[].label` | `string` | Format `"MMM yyyy"` (e.g. `"Jan 2027"`) |
+| `next_6_months_prediction[].predicted_units` | `int` | Forecasted units |
+| `next_6_months_prediction[].predicted_revenue` | `float` | Forecasted revenue in `₹` |
+| `next_6_months_prediction[].confidence_low` / `confidence_high` | `int \| null` | Optional confidence interval |
+| `summary.growth_pct` | `float \| null` | `((next_6m_predicted_units - last_6m_units) / last_6m_units) * 100` |
+| `summary.current_stock` | `int` | Current on-hand stock |
+| `summary.weeks_of_cover` | `float` | Estimated weeks of stock cover |
+| `summary.reorder_week` | `string` | Recommended reorder date (`YYYY-MM-DD`) |
